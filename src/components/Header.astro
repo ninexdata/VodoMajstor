@@ -4,10 +4,11 @@ import { FIRM, TEL } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.replace(base, '').replace(/\/$/, '') || '/';
 const links = [
-  { href: `${base}/#usluge`, label: 'Usluge', key: '#' },
-  { href: `${base}/cenovnik/`, label: 'Cenovnik', key: '/cenovnik' },
-  { href: `${base}/kalkulator/`, label: 'Kalkulator cene', key: '/kalkulator' },
-  { href: `${base}/#kontakt`, label: 'Kontakt', key: '#k' },
+  { href: `${base}/`, label: 'Početna', key: '/', icon: 'home' },
+  { href: `${base}/#usluge`, label: 'Usluge', key: '#u', icon: 'pipe' },
+  { href: `${base}/cenovnik/`, label: 'Cenovnik', key: '/cenovnik', icon: 'drain' },
+  { href: `${base}/kalkulator/`, label: 'Kalkulator cene', key: '/kalkulator', icon: 'calc' },
+  { href: `${base}/#kontakt`, label: 'Kontakt', key: '#k', icon: 'phone' },
 ];
 ---
 <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-[#e3edf6]">
@@ -16,7 +17,7 @@ const links = [
       <img src={`${base}/logo.svg`} alt={FIRM.name} width="190" height="42" class="h-9 w-auto sm:h-10" />
     </a>
     <nav class="hidden lg:flex items-center gap-1 text-[15px] font-semibold" aria-label="Glavni meni">
-      {links.map((l) => (
+      {links.slice(1).map((l) => (
         <a href={l.href} class:list={['px-3 py-2 rounded-full hover:bg-foam', path === l.key && 'text-water']} aria-current={path === l.key ? 'page' : undefined}>{l.label}</a>
       ))}
     </nav>
@@ -24,18 +25,44 @@ const links = [
       <Icon name="alert" class="w-[18px] h-[18px]" />Pukla cev?
     </a>
     <a href={TEL} class="btn btn-accent !py-2.5 !px-4 hidden lg:inline-flex text-[15px]"><Icon name="phone" class="w-[18px] h-[18px]" />{FIRM.phoneDisplay}</a>
-    <details class="lg:hidden relative group">
-      <summary class="list-none cursor-pointer p-2 -mr-2 rounded-full hover:bg-foam" aria-label="Meni">
-        <Icon name="menu" class="w-6 h-6 group-open:hidden" /><Icon name="close" class="w-6 h-6 hidden group-open:block" />
-      </summary>
-      <nav class="absolute right-0 top-12 w-60 bg-white rounded-2xl shadow-2xl border border-[#e3edf6] p-2 flex flex-col text-base font-semibold" aria-label="Meni">
-        {links.map((l) => <a href={l.href} class="px-4 py-3 rounded-xl hover:bg-foam">{l.label}</a>)}
-        <a href={`${base}/hitno/`} class="px-4 py-3 rounded-xl hover:bg-foam text-alarm">Šta da radim dok čekam?</a>
-      </nav>
-    </details>
+    <button type="button" id="menu-btn" class="lg:hidden grid place-items-center w-11 h-11 -mr-2 rounded-full hover:bg-foam" aria-label="Otvorite meni" aria-expanded="false" aria-controls="menu-panel">
+      <Icon name="menu" class="w-6 h-6" />
+    </button>
   </div>
 </header>
+
+<div id="menu-backdrop" class="lg:hidden fixed inset-0 z-[60] bg-navy/40 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity"></div>
+<nav id="menu-panel" class="lg:hidden fixed top-2 right-2 left-2 z-[70] rounded-3xl bg-white shadow-2xl p-3 origin-top-right scale-95 opacity-0 pointer-events-none transition" aria-label="Meni" aria-hidden="true">
+  <div class="flex items-center justify-between pl-2 pb-2">
+    <img src={`${base}/logo.svg`} alt="" width="160" height="35" class="h-8 w-auto" />
+    <button type="button" id="menu-close" class="grid place-items-center w-11 h-11 rounded-full bg-paper" aria-label="Zatvorite meni"><Icon name="close" class="w-6 h-6" /></button>
+  </div>
+  <div class="grid gap-1">
+    {links.map((l) => (
+      <a href={l.href} class:list={['menu-link flex items-center gap-3 rounded-2xl px-4 py-3.5 text-[17px] font-semibold hover:bg-foam', path === l.key && 'bg-foam text-water']}>
+        <span class="grid place-items-center w-9 h-9 rounded-xl bg-foam text-water"><Icon name={l.icon} class="w-5 h-5" /></span>{l.label}
+      </a>
+    ))}
+    <a href={`${base}/hitno/`} class="menu-link flex items-center gap-3 rounded-2xl px-4 py-3.5 text-[17px] font-semibold bg-[#fdeceb] text-alarm">
+      <span class="grid place-items-center w-9 h-9 rounded-xl bg-alarm text-white"><Icon name="alert" class="w-5 h-5" /></span>Pukla cev, šta da radim?
+    </a>
+  </div>
+</nav>
+
 <script>
-  // Zatvaranje menija posle klika na link
-  document.querySelectorAll('header details a').forEach((a) => a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
+  const btn = document.getElementById('menu-btn')!;
+  const panel = document.getElementById('menu-panel')!;
+  const backdrop = document.getElementById('menu-backdrop')!;
+  const setOpen = (open: boolean) => {
+    panel.classList.toggle('opacity-0', !open); panel.classList.toggle('scale-95', !open); panel.classList.toggle('pointer-events-none', !open);
+    backdrop.classList.toggle('opacity-0', !open); backdrop.classList.toggle('pointer-events-none', !open);
+    panel.setAttribute('aria-hidden', String(!open));
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) (panel.querySelector('.menu-link') as HTMLElement)?.focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', () => setOpen(true));
+  document.getElementById('menu-close')!.addEventListener('click', () => setOpen(false));
+  backdrop.addEventListener('click', () => setOpen(false));
+  panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 </script>

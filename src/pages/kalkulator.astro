@@ -11,7 +11,7 @@ const crumbs = {
   ],
 };
 ---
-<Base title="Kalkulator cene vodoinstalatera" description="Okvirna cena vodoinstalaterskih radova u Beogradu za minut: izaberite posao, kada Vam treba i opštinu. Rezultat pošaljite na Viber." jsonld={[crumbs]}>
+<Base title="Kalkulator cene vodoinstalatera" description="Okvirna cena vodoinstalaterskih radova u Beogradu za minut: izaberite posao, kada Vam treba i opštinu. Rezultat pošaljite na Viber." jsonld={[crumbs]} crumb="Kalkulator cene">
   <section class="bg-white border-b border-[#e3edf6]">
     <div class="wrap py-8 lg:py-12">
       <p class="font-semibold text-water">Kalkulator</p>
@@ -69,12 +69,18 @@ const crumbs = {
       <!-- 3. GDE -->
       <section aria-labelledby="k3">
         <h2 id="k3" class="flex items-center gap-3 text-2xl font-extrabold"><span class="grid place-items-center w-9 h-9 rounded-full bg-water text-white text-lg">3</span>U kojoj opštini?</h2>
-        <div class="mt-5 flex flex-wrap gap-2" role="radiogroup" aria-label="Opština">
-          {ZONES.flatMap((z) => z.places.map((p) => (
-            <label class="chip cursor-pointer rounded-full bg-white border-2 border-[#e3edf6] px-4 py-2 font-semibold transition">
-              <input type="radio" name="place" value={p} data-zone={z.id} class="sr-only" />{p}
-            </label>
-          )))}
+        <label for="place" class="sr-only">Opština</label>
+        <div class="relative mt-5 max-w-md">
+          <select id="place" class="w-full appearance-none rounded-2xl bg-white border-2 border-[#e3edf6] pl-12 pr-12 py-4 text-[17px] font-semibold focus:border-water outline-none cursor-pointer">
+            <option value="">Izaberite opštinu</option>
+            {ZONES.map((z) => (
+              <optgroup label={`${z.name}: ${z.add ? '+' + din(z.add) : 'dolazak uračunat'}`}>
+                {z.places.map((p) => <option value={p} data-zone={z.id}>{p}</option>)}
+              </optgroup>
+            ))}
+          </select>
+          <Icon name="pin" class="w-6 h-6 text-water absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <svg class="w-5 h-5 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#5a7088]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </div>
         <p class="mt-3 text-sm text-[#5a7088]">Zona 1 bez doplate, zona 2 +{din(1000)}, zona 3 +{din(2500)} za dolazak.</p>
       </section>
@@ -109,9 +115,8 @@ const crumbs = {
   .cat-tab[aria-selected="true"] { background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
   .swipe-tabs { scrollbar-width: none; }
   .item.on { border-color: var(--color-water); background: #f3f9ff; }
-  .opt:has(input:checked), .chip:has(input:checked) { border-color: var(--color-water); background: var(--color-foam); }
-  .chip:has(input:checked) { background: var(--color-water); color: #fff; }
-  .opt:has(input:focus-visible), .chip:has(input:focus-visible) { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .opt:has(input:checked) { border-color: var(--color-water); background: var(--color-foam); }
+  .opt:has(input:focus-visible) { outline: 3px solid var(--color-sky); outline-offset: 2px; }
   .bump { animation: bump .35s ease; }
   @keyframes bump { 40% { transform: scale(1.06); } }
 </style>
@@ -144,7 +149,9 @@ const crumbs = {
     li.querySelector('.plus').addEventListener('click', () => set((qty[id] || 0) + 1));
     minus.addEventListener('click', () => set((qty[id] || 0) - 1));
   });
-  document.querySelectorAll('input[name="when"], input[name="place"]').forEach((r) => r.addEventListener('change', render));
+  document.querySelectorAll('input[name="when"]').forEach((r) => r.addEventListener('change', render));
+  const placeSel = document.getElementById('place');
+  placeSel.addEventListener('change', render);
 
   $('#reset').addEventListener('click', () => {
     document.querySelectorAll('.item').forEach((li) => {
@@ -152,7 +159,7 @@ const crumbs = {
       li.querySelector('.minus').disabled = true; li.classList.remove('on');
     });
     document.querySelector('input[name="when"]').checked = true;
-    document.querySelectorAll('input[name="place"]').forEach((r) => (r.checked = false));
+    placeSel.value = '';
     render();
     scrollTo({ top: 0, behavior: 'smooth' });
   });
@@ -168,7 +175,7 @@ const crumbs = {
   function render() {
     const chosen = Object.entries(qty).filter(([, n]) => n > 0).map(([id, n]) => ({ ...items[id], n }));
     const when = WHEN.find((w) => w.id === document.querySelector('input[name="when"]:checked').value);
-    const placeEl = document.querySelector('input[name="place"]:checked');
+    const placeEl = placeSel.value ? placeSel.selectedOptions[0] : null;
     const zone = placeEl ? ZONES.find((z) => z.id === Number(placeEl.dataset.zone)) : null;
 
     // Broj izabranih po kategoriji
@@ -235,5 +242,11 @@ const crumbs = {
     setTimeout(() => { location.href = VIBER; }, 700);
   });
 
+  // Otvaranje sa izabranim poslom sa početne: ?k=kategorija&s=stavka
+  const q = new URLSearchParams(location.search);
+  const tab = q.get('k') && document.querySelector(`.cat-tab[data-cat="${CSS.escape(q.get('k'))}"]`);
+  if (tab) tab.click();
+  const pre = q.get('s') && document.querySelector(`.item[data-id="${CSS.escape(q.get('s'))}"] .plus`);
+  if (pre) pre.click();
   render();
 </script>

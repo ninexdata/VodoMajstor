@@ -3,13 +3,31 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import HeroArt from '../components/HeroArt.astro';
 import ZoneMap from '../components/ZoneMap.astro';
+import Majstor from '../components/Majstor.astro';
 import { FIRM, TEL, VIBER, CATEGORIES, FAQ, lowestPrice, din } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const facts = [
+  { icon: 'medal', t: '20+ godina iskustva' },
+  { icon: 'pin', t: 'Ceo Beograd' },
+  { icon: 'camera', t: 'Slika na Viber' },
+  { icon: 'clock', t: 'Hitno i noću' },
+];
 
 const steps = [
   { icon: 'camera', t: 'Pošaljite sliku', d: 'Uslikajte kvar i pošaljite na Viber, ili pozovite i opišite šta se desilo.' },
   { icon: 'calc', t: 'Okvirna cena i termin', d: 'Dobijate okvirnu cenu pre dolaska i dogovaramo termin koji Vama odgovara.' },
-  { icon: 'check', t: 'Dolazak sa pravim delovima', d: 'Majstor unapred zna šta ga čeka, pa nosi alat i delove za taj posao.' },
+  { icon: 'wrench', t: 'Dolazak sa pravim delovima', d: 'Majstor unapred zna šta ga čeka, pa nosi alat i delove za taj posao.' },
+];
+
+// Brzi izbor: otvara kalkulator sa već izabranim poslom
+const quick = [
+  { icon: 'tap', t: 'Slavina kaplje', k: 'slavine', s: 'sla-kertridz' },
+  { icon: 'boiler', t: 'Bojler', k: 'bojleri', s: 'boj-servis' },
+  { icon: 'drain', t: 'Zapušen odvod', k: 'odgusenje', s: 'odg-lavabo' },
+  { icon: 'toilet', t: 'Vodokotlić curi', k: 'wc', s: 'wc-popravka' },
+  { icon: 'pipe', t: 'Curi cev', k: 'curenje', s: 'cur-sanacija' },
+  { icon: 'bath', t: 'Ugradnja', k: 'sanitarije', s: '' },
 ];
 
 const faqLd = {
@@ -21,18 +39,25 @@ const faqLd = {
 <Base title="VodoMajstor | Vodoinstalater Beograd" description="Vodoinstalater sa više od 20 godina iskustva. Curenje, bojleri, slavine, WC, odgušenje, ventili i radovi za zgrade. Ceo Beograd, hitno i noću po dogovoru. 064 130 3308" jsonld={[faqLd]}>
   <!-- HERO -->
   <section class="relative overflow-hidden bg-[linear-gradient(180deg,#fff,#eef6fd)]">
-    <div class="wrap grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center pt-8 pb-12 lg:pt-14 lg:pb-20">
-      <div class="reveal in">
-        <p class="inline-flex items-center gap-2 rounded-full bg-foam text-water font-semibold text-sm px-3.5 py-1.5">
+    <div class="wrap relative grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center pt-8 pb-10 lg:pt-14 lg:pb-20">
+      <div class="relative z-10">
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/80 lg:bg-foam text-water font-semibold text-sm px-3.5 py-1.5 shadow-sm lg:shadow-none">
           <span class="w-2 h-2 rounded-full bg-water animate-pulse"></span>Vodoinstalater, ceo Beograd
         </p>
-        <h1 class="mt-4 text-[2.5rem] leading-[1.02] sm:text-6xl font-extrabold">Voda tamo gde treba. <span class="text-water">Nigde drugde.</span></h1>
-        <p class="mt-5 text-lg text-[#3d556e] max-w-xl">Od slavine koja kaplje do glavnog ventila u zgradi. Majstor sa {FIRM.experience} iskustva, okvirna cena pre dolaska i slika kvara preko Vibera.</p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a href={TEL} class="btn btn-accent text-lg"><Icon name="phone" class="w-5 h-5" />{FIRM.phoneDisplay}</a>
-          <a href={VIBER} class="btn btn-viber text-lg"><Icon name="chat" class="w-5 h-5" />Slika na Viber</a>
-          <a href={`${base}/kalkulator/`} class="btn btn-ghost text-lg"><Icon name="calc" class="w-5 h-5" />Okvirna cena</a>
+        <h1 class="mt-4 text-[2.6rem] leading-[1.02] sm:text-6xl font-extrabold">Voda tamo gde treba. <span class="text-water">Nigde drugde.</span></h1>
+        <p class="mt-5 text-lg text-[#3d556e] max-w-xl max-lg:max-w-[80%] max-lg:[text-shadow:0_1px_8px_#fff]">Od slavine koja kaplje do glavnog ventila u zgradi. Okvirna cena pre dolaska i slika kvara preko Vibera.</p>
+        <div class="mt-7 grid grid-cols-2 sm:flex sm:flex-wrap gap-3 max-w-md sm:max-w-none">
+          <a href={TEL} class="btn btn-accent text-lg col-span-2"><Icon name="phone" class="w-5 h-5" />{FIRM.phoneDisplay}</a>
+          <a href={VIBER} class="btn btn-viber"><Icon name="chat" class="w-5 h-5" />Viber</a>
+          <a href={`${base}/kalkulator/`} class="btn btn-ghost"><Icon name="calc" class="w-5 h-5" />Cena</a>
         </div>
+        <ul class="lg:hidden mt-6 grid grid-cols-2 gap-2 max-w-md">
+          {facts.map((f) => (
+            <li class="flex items-center gap-2 rounded-2xl bg-white/90 backdrop-blur border border-[#e3edf6] px-3 py-2.5 text-[13px] font-semibold shadow-sm">
+              <span class="grid place-items-center w-7 h-7 rounded-lg bg-foam text-water shrink-0"><Icon name={f.icon} class="w-4 h-4" /></span>{f.t}
+            </li>
+          ))}
+        </ul>
       </div>
       <HeroArt />
     </div>
@@ -42,83 +67,105 @@ const faqLd = {
     <div class="pipe" aria-hidden="true"><div class="pipe-water flow"></div><div class="pipe-head"></div></div>
 
     <!-- HITNO -->
-    <section class="wrap -mt-4 lg:-mt-8 relative z-10">
-      <a href={`${base}/hitno/`} class="reveal group flex flex-col sm:flex-row sm:items-center gap-4 rounded-3xl bg-alarm text-white p-5 sm:p-6 shadow-[0_20px_40px_-20px_rgba(229,50,45,.8)]">
-        <span class="radar grid place-items-center w-14 h-14 rounded-2xl bg-white/15 shrink-0"><Icon name="alert" class="w-7 h-7" /></span>
-        <span class="flex-1">
-          <span class="block font-display text-xl sm:text-2xl font-extrabold">Pukla cev? Prvo zatvorite glavni ventil.</span>
-          <span class="block text-white/85 mt-1">Kratko uputstvo šta da uradite dok majstor ne stigne.</span>
+    <section class="wrap pt-2 lg:-mt-8 relative z-10">
+      <a href={`${base}/hitno/`} class="reveal group flex items-center gap-4 rounded-3xl bg-alarm text-white p-4 sm:p-6 shadow-[0_20px_40px_-20px_rgba(229,50,45,.8)] active:scale-[.98] transition">
+        <span class="radar grid place-items-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 shrink-0"><Icon name="alert" class="w-6 h-6 sm:w-7 sm:h-7" /></span>
+        <span class="flex-1 min-w-0">
+          <span class="block font-display text-lg sm:text-2xl font-extrabold leading-tight">Pukla cev? Prvo zatvorite ventil.</span>
+          <span class="block text-white/85 text-sm sm:text-base mt-0.5">Uputstvo šta da uradite dok majstor ne stigne.</span>
         </span>
-        <span class="inline-flex items-center gap-2 font-bold bg-white text-alarm rounded-full px-4 py-2.5 self-start sm:self-center">Uputstvo<Icon name="arrow" class="w-5 h-5 group-hover:translate-x-1 transition" /></span>
+        <span class="grid place-items-center w-10 h-10 rounded-full bg-white text-alarm shrink-0"><Icon name="arrow" class="w-5 h-5 group-hover:translate-x-0.5 transition" /></span>
       </a>
     </section>
 
     <!-- USLUGE -->
-    <section id="usluge" class="py-16 lg:py-24 scroll-mt-16">
+    <section id="usluge" class="pt-14 pb-12 lg:py-24 scroll-mt-16">
       <div class="wrap">
-        <div class="reveal flex flex-wrap items-end justify-between gap-4">
-          <div>
+        <div class="flex items-end justify-between gap-2">
+          <div class="reveal">
             <p class="font-semibold text-water">Usluge</p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Sve što ide kroz cev</h2>
+            <h2 class="text-[1.9rem] leading-tight sm:text-4xl font-extrabold mt-1">Sve što ide<br class="sm:hidden" /> kroz cev</h2>
+            <p class="text-[#4a6178] mt-2 max-w-md text-[15px] sm:text-base">Dodirnite uslugu za cene. Stanovi, kuće i zgrade.</p>
           </div>
-          <p class="text-[#4a6178] max-w-md">Stanovi, kuće i zgrade. Na telefonu prevucite kartice u stranu.</p>
+          <Majstor class="w-[138px] sm:w-[200px] lg:w-[250px] shrink-0 -mb-2" />
         </div>
-        <div class="swipe mt-8 -mx-5 px-5 scroll-px-5 lg:mx-0 lg:px-0">
-          {CATEGORIES.map((c) => {
+        <div class="swipe mt-6 -mx-5 px-5 scroll-px-5 lg:mx-0 lg:px-0" id="svc-row">
+          {CATEGORIES.map((c, i) => {
             const low = lowestPrice(c);
             return (
-              <a href={`${base}/cenovnik/#${c.id}`} class="svc reveal flex flex-col rounded-3xl bg-white border border-[#e3edf6] p-5 hover:border-water hover:shadow-[0_18px_40px_-22px_rgba(14,122,216,.6)] transition">
-                <span class="grid place-items-center w-14 h-14 rounded-2xl bg-foam text-water"><Icon name={c.icon} class="w-8 h-8" drip /></span>
-                <h3 class="mt-4 text-xl font-bold">{c.name}</h3>
-                <p class="mt-2 text-[15px] text-[#4a6178] flex-1">{c.short}</p>
-                <p class="mt-4 font-bold text-navy">{low ? `od ${din(low)}` : 'po dogovoru'}</p>
+              <a href={`${base}/cenovnik/#${c.id}`} class="svc reveal group relative flex flex-col rounded-3xl bg-white border border-[#dbe8f4] p-4 sm:p-5 shadow-[0_10px_26px_-18px_rgba(11,37,69,.5)] hover:-translate-y-1 hover:border-water hover:shadow-[0_22px_44px_-22px_rgba(14,122,216,.7)] active:scale-[.97] transition overflow-hidden" style={`--i:${i}`}>
+                <span class="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#38bdf8,#0e7ad8)]"></span>
+                <span class="shine"></span>
+                <span class="grid place-items-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-foam text-water group-hover:bg-water group-hover:text-white transition"><Icon name={c.icon} class="w-7 h-7 sm:w-8 sm:h-8" drip /></span>
+                <h3 class="mt-3 text-[16px] sm:text-xl font-bold leading-snug">{c.name}</h3>
+                <p class="mt-1.5 text-[13px] sm:text-[15px] text-[#4a6178] flex-1 line-clamp-3">{c.short}</p>
+                <span class="mt-3 flex items-center justify-between gap-2">
+                  <span class="text-[13px] sm:text-[15px] font-bold text-navy whitespace-nowrap">{low ? `od ${din(low)}` : 'po dogovoru'}</span>
+                  <span class="go grid place-items-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-water text-white shrink-0"><Icon name="arrow" class="w-4 h-4" /></span>
+                </span>
               </a>
             );
           })}
         </div>
+        <div class="lg:hidden mt-4 flex items-center gap-3">
+          <div class="flex-1 h-1.5 rounded-full bg-[#dbe8f4] overflow-hidden"><div id="svc-bar" class="h-full w-1/4 rounded-full bg-water transition-[margin] duration-150"></div></div>
+          <span class="swipe-hint text-[13px] font-semibold text-[#5a7088] inline-flex items-center gap-1">Prevucite <Icon name="arrow" class="w-4 h-4" /></span>
+        </div>
       </div>
     </section>
 
-    <!-- KAKO RADIMO -->
-    <section class="py-16 lg:py-24 bg-white">
+    <!-- KAKO IDE: cevi između koraka -->
+    <section class="py-14 lg:py-24 bg-white">
       <div class="wrap">
         <div class="reveal max-w-2xl">
           <p class="font-semibold text-water">Kako ide</p>
           <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Tri koraka, bez iznenađenja</h2>
         </div>
-        <ol class="mt-10 grid md:grid-cols-3 gap-5">
-          {steps.map((s, i) => (
-            <li class="reveal relative rounded-3xl bg-paper p-6 border border-[#e3edf6]" style={`transition-delay:${i * 120}ms`}>
-              <span class="absolute top-5 right-6 font-display text-5xl font-extrabold text-[#d6e7f7]">{i + 1}</span>
-              <span class="grid place-items-center w-12 h-12 rounded-2xl bg-water text-white"><Icon name={s.icon} class="w-6 h-6" /></span>
-              <h3 class="mt-4 text-xl font-bold">{s.t}</h3>
-              <p class="mt-2 text-[#4a6178]">{s.d}</p>
-            </li>
-          ))}
-        </ol>
+        <div class="steps relative mt-10">
+          <div class="spipe" aria-hidden="true"><div class="spipe-water flow"></div></div>
+          <ol class="relative grid md:grid-cols-3 gap-6 md:gap-8">
+            {steps.map((s) => (
+              <li class="step flex md:flex-col md:items-center md:text-center gap-4">
+                <span class="node relative grid place-items-center w-16 h-16 rounded-full shrink-0">
+                  <span class="absolute -inset-1.5 rounded-full border-[5px] border-[#c9d8e8] node-ring"></span>
+                  <Icon name={s.icon} class="w-7 h-7 relative" />
+                  <span class="splash"></span>
+                </span>
+                <div class="md:max-w-xs pt-1 md:pt-0">
+                  <h3 class="text-xl font-bold">{s.t}</h3>
+                  <p class="mt-1.5 text-[#4a6178]">{s.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
 
-    <!-- KALKULATOR -->
-    <section class="py-16 lg:py-24">
+    <!-- KALKULATOR: brzi izbor -->
+    <section class="py-14 lg:py-24">
       <div class="wrap">
-        <div class="reveal grid lg:grid-cols-2 gap-8 items-center rounded-[32px] bg-navy text-white p-7 sm:p-10 lg:p-14 overflow-hidden relative">
+        <div class="reveal relative rounded-[32px] bg-navy text-white p-6 sm:p-10 lg:p-14 overflow-hidden">
           <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-water/30 blur-3xl"></div>
-          <div class="relative">
-            <p class="font-semibold text-sky">Kalkulator</p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Koliko košta? Saznajte za minut.</h2>
-            <p class="mt-4 text-[#c9d8ea] text-lg">Izaberite šta treba uraditi, kada i u kojoj opštini. Dobijate okvirni raspon cene i šaljete ga na Viber jednim dodirom.</p>
-            <a href={`${base}/kalkulator/`} class="btn btn-accent mt-7 text-lg">Izračunajte cenu<Icon name="arrow" class="w-5 h-5" /></a>
-          </div>
-          <div class="relative grid gap-3">
-            {['Šta treba uraditi', 'Kada Vam treba', 'U kojoj opštini'].map((t, i) => (
-              <div class="flex items-center gap-4 rounded-2xl bg-white/8 border border-white/10 px-5 py-4">
-                <span class="grid place-items-center w-9 h-9 rounded-full bg-sky text-navy font-extrabold">{i + 1}</span>
-                <span class="font-semibold">{t}</span>
+          <div class="relative grid lg:grid-cols-[1fr_1.15fr] gap-8 items-center">
+            <div>
+              <p class="font-semibold text-sky">Kalkulator</p>
+              <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Koliko košta?</h2>
+              <p class="mt-3 text-[#c9d8ea] text-lg">Dodirnite šta Vam treba. Kalkulator se otvara sa već izabranim poslom, a Vi samo dodate kada i gde.</p>
+            </div>
+            <div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                {quick.map((q) => (
+                  <a href={`${base}/kalkulator/?k=${q.k}${q.s ? `&s=${q.s}` : ''}`} class="qk group flex flex-col gap-2 rounded-2xl bg-white text-navy p-3.5 hover:bg-foam active:scale-95 transition">
+                    <span class="flex items-center justify-between">
+                      <span class="grid place-items-center w-10 h-10 rounded-xl bg-foam text-water group-hover:bg-water group-hover:text-white transition"><Icon name={q.icon} class="w-6 h-6" /></span>
+                      <Icon name="arrow" class="w-5 h-5 text-water group-hover:translate-x-0.5 transition" />
+                    </span>
+                    <span class="font-bold text-[15px] leading-tight">{q.t}</span>
+                  </a>
+                ))}
               </div>
-            ))}
-            <div class="flex items-center justify-between rounded-2xl bg-white text-navy px-5 py-4">
-              <span class="font-semibold">Okvirno</span><span class="font-display text-xl font-extrabold">od 3.000 din</span>
+              <a href={`${base}/kalkulator/`} class="btn btn-accent w-full mt-3">Nešto drugo? Otvorite kalkulator<Icon name="arrow" class="w-5 h-5" /></a>
             </div>
           </div>
         </div>
@@ -126,42 +173,42 @@ const faqLd = {
     </section>
 
     <!-- ZGRADE -->
-    <section class="py-16 lg:py-20 bg-white">
-      <div class="wrap grid lg:grid-cols-2 gap-10 items-center">
+    <section class="py-14 lg:py-20 bg-white">
+      <div class="wrap grid lg:grid-cols-2 gap-8 lg:gap-10 items-center">
         <div class="reveal">
           <p class="font-semibold text-water">Veći radovi</p>
           <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Zgrade, kuće i dvorišta</h2>
-          <p class="mt-4 text-lg text-[#3d556e]">Iskustvo i sa velikim sistemima: zamena vodovodnih vertikala, glavnih ventila većih prečnika i cevi od vodomera do objekta. Za stambene zajednice, upravnike i vlasnike kuća.</p>
+          <p class="mt-4 text-lg text-[#3d556e]">Zamena vodovodnih vertikala, glavnih ventila većih prečnika i cevi od vodomera do objekta. Za stambene zajednice, upravnike i vlasnike kuća.</p>
           <p class="mt-3 text-[#4a6178]">Cena se dogovara posle pregleda na licu mesta.</p>
           <a href={VIBER} class="btn btn-viber mt-6"><Icon name="chat" class="w-5 h-5" />Pošaljite opis i slike</a>
         </div>
-        <ul class="reveal grid sm:grid-cols-2 gap-3">
-          {['Vodovodne vertikale', 'Glavni ventili većih prečnika', 'Razvod kod vodomera', 'Cevi u dvorištu i do objekta', 'Odgušenje vertikala', 'Pregled instalacije i ponuda'].map((t) => (
-            <li class="flex items-center gap-3 rounded-2xl bg-paper border border-[#e3edf6] px-4 py-3.5 font-semibold"><Icon name="check" class="w-5 h-5 text-water shrink-0" />{t}</li>
+        <ul class="reveal grid grid-cols-2 gap-2.5">
+          {['Vodovodne vertikale', 'Glavni ventili većih prečnika', 'Razvod kod vodomera', 'Cevi do objekta', 'Odgušenje vertikala', 'Pregled i ponuda'].map((t) => (
+            <li class="flex items-center gap-2.5 rounded-2xl bg-paper border border-[#e3edf6] px-3 py-3 font-semibold text-[14px] sm:text-base leading-snug"><Icon name="check" class="w-5 h-5 text-water shrink-0" />{t}</li>
           ))}
         </ul>
       </div>
     </section>
 
     <!-- ZONE -->
-    <section id="zone" class="py-16 lg:py-24">
+    <section id="zone" class="py-14 lg:py-24">
       <div class="wrap">
-        <div class="reveal max-w-2xl mb-8">
+        <div class="reveal max-w-2xl mb-6">
           <p class="font-semibold text-water">Gde dolazimo</p>
           <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Ceo Beograd, iz Rakovice</h2>
         </div>
-        <div class="reveal"><ZoneMap /></div>
+        <ZoneMap />
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="py-16 lg:py-24 bg-white">
+    <section class="py-14 lg:py-24 bg-white">
       <div class="wrap max-w-3xl">
         <h2 class="reveal text-3xl sm:text-4xl font-extrabold">Česta pitanja</h2>
-        <div class="mt-8 divide-y divide-[#e3edf6] border-y border-[#e3edf6]">
+        <div class="mt-6 divide-y divide-[#e3edf6] border-y border-[#e3edf6]">
           {FAQ.map((f) => (
             <details class="group py-4">
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-lg">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-[17px] sm:text-lg">
                 {f.q}<span class="grid place-items-center w-8 h-8 rounded-full bg-foam text-water shrink-0 transition group-open:rotate-45 text-xl leading-none">+</span>
               </summary>
               <p class="mt-3 text-[#4a6178]">{f.a}</p>
@@ -171,24 +218,36 @@ const faqLd = {
       </div>
     </section>
 
-    <!-- KONTAKT -->
-    <section id="kontakt" class="py-16 lg:py-24 scroll-mt-16">
+    <!-- KONTAKT: pukla cev puni čašu, voda se preliva iza teksta -->
+    <section id="kontakt" class="py-14 lg:py-24 scroll-mt-16">
       <div class="wrap">
-        <div class="reveal grid md:grid-cols-[auto_1fr] gap-8 items-center rounded-[32px] bg-[linear-gradient(135deg,#0e7ad8,#0b2545)] text-white p-7 sm:p-10 lg:p-14">
-          <svg viewBox="0 0 120 150" class="glass w-24 sm:w-32 mx-auto" aria-hidden="true">
-            <defs><clipPath id="gl"><path d="M22 30h76l-8 110H30Z" /></clipPath></defs>
-            <g clip-path="url(#gl)"><rect class="glass-water" x="0" y="140" width="120" height="120" fill="#38bdf8" /></g>
-            <path d="M22 30h76l-8 110H30Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" />
-            <path d="M60 2c0 0-8 9-8 14a8 8 0 0 0 16 0c0-5-8-14-8-14Z" fill="#7dd3fc" class="glass-drop" />
-          </svg>
-          <div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold">Pozovite ili pošaljite sliku</h2>
-            <p class="mt-3 text-lg text-white/85">Javite se telefonom ili Viberom. Hitne intervencije i noću i vikendom, po dogovoru.</p>
-            <div class="mt-6 flex flex-wrap gap-3">
-              <a href={TEL} class="btn btn-accent text-lg"><Icon name="phone" class="w-5 h-5" />{FIRM.phoneDisplay}</a>
-              <a href={VIBER} class="btn btn-viber text-lg"><Icon name="chat" class="w-5 h-5" />Viber</a>
+        <div id="leak-card" class="relative overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#0e7ad8,#0b2545)] text-white">
+          <div class="leak-pipe absolute left-0 right-0 top-6 h-5" aria-hidden="true"></div>
+          <div class="flood absolute inset-x-0 bottom-0" aria-hidden="true">
+            <svg viewBox="0 0 1200 40" preserveAspectRatio="none" class="wave-top"><path d="M0 20 Q75 0 150 20 T300 20 T450 20 T600 20 T750 20 T900 20 T1050 20 T1200 20 V40 H0Z" fill="currentColor" /></svg>
+          </div>
+          <div class="relative grid md:grid-cols-[150px_1fr] gap-2 md:gap-10 px-6 sm:px-10 lg:px-14 pb-8 sm:pb-12">
+            <svg viewBox="0 0 150 230" class="glass w-[130px] md:w-[150px] mx-auto md:mx-0" aria-hidden="true">
+              <defs><clipPath id="gl"><path d="M40 120h70l-7 100H47Z" /></clipPath></defs>
+              <!-- pukotina na cevi (cev je na y 24 do 44) -->
+              <path d="M62 24l5 6-3 4 6 5M88 24l-4 6 5 4" fill="none" stroke="#0b2545" stroke-width="2.5" />
+              <path class="spurt" d="M75 44 Q62 34 50 52 M75 44 Q90 32 102 54" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" />
+              <path class="fall" d="M75 44 V200" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" />
+              <path class="fall2" d="M75 50 V200" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" />
+              <g clip-path="url(#gl)"><rect class="glass-water" x="0" y="220" width="150" height="110" fill="#38bdf8" /></g>
+              <path d="M40 120h70l-7 100H47Z" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="4" stroke-linejoin="round" />
+              <circle class="spill" cx="38" cy="124" r="3" fill="#7dd3fc" />
+              <circle class="spill" cx="112" cy="124" r="3" fill="#7dd3fc" style="animation-delay:-.5s" />
+            </svg>
+            <div class="relative z-10 md:pt-16 text-center md:text-left">
+              <h2 class="text-3xl sm:text-4xl font-extrabold">Pozovite ili pošaljite sliku</h2>
+              <p class="mt-3 text-lg text-white/85">Hitne intervencije i noću i vikendom, po dogovoru.</p>
+              <div class="mt-6 grid sm:flex gap-3 justify-center md:justify-start">
+                <a href={TEL} class="btn btn-accent text-lg"><Icon name="phone" class="w-5 h-5" />{FIRM.phoneDisplay}</a>
+                <a href={VIBER} class="btn btn-viber text-lg"><Icon name="chat" class="w-5 h-5" />Viber</a>
+              </div>
+              <p class="mt-5 text-sm text-white/70">Beograd, Rakovica. Dolazak u sve opštine.</p>
             </div>
-            <p class="mt-5 text-sm text-white/70">Beograd, Rakovica. Dolazak u sve opštine.</p>
           </div>
         </div>
       </div>
@@ -197,25 +256,111 @@ const faqLd = {
 </Base>
 
 <style>
-  .pipe { position: absolute; top: 0; bottom: 9rem; left: max(5px, calc(50% - 618px)); width: 10px; border-radius: 6px; background: #dbe7f3; box-shadow: inset 0 0 0 2px #c3d6ea; z-index: 1; pointer-events: none;
+  /* Glavna cev uz ivicu */
+  .pipe { position: absolute; top: 0; bottom: 9rem; left: max(4px, calc(50% - 618px)); width: 8px; border-radius: 6px; background: #dbe7f3; box-shadow: inset 0 0 0 2px #c3d6ea; z-index: 1; pointer-events: none;
     background-image: repeating-linear-gradient(180deg, transparent 0 296px, #a9c1da 296px 306px); }
-  @media (min-width: 1024px) { .pipe { width: 14px; } .pipe-head { width: 22px; height: 22px; margin: -11px 0 0 -11px; } }
   .pipe-water { position: absolute; inset: 0 2px auto 2px; height: 0; border-radius: 4px; background-color: #0e7ad8; }
-  .pipe-head { position: absolute; left: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; top: 0; border-radius: 50% 50% 50% 0; rotate: -45deg; background: #38bdf8; box-shadow: 0 0 0 4px #fff; opacity: 0; transition: opacity .3s; }
-  .glass-water { transition: transform 1.6s cubic-bezier(.3,.7,.3,1); }
-  .glass.full .glass-water { transform: translateY(-92px); }
-  .glass-drop { opacity: 0; }
-  .glass.full .glass-drop { animation: gdrop 1.4s ease-in infinite; }
-  @keyframes gdrop { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(40px); } }
+  .pipe-head { position: absolute; left: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; top: 0; border-radius: 50% 50% 50% 0; rotate: -45deg; background: #38bdf8; box-shadow: 0 0 0 3px #fff; opacity: 0; transition: opacity .3s; }
+  @media (min-width: 1024px) { .pipe { width: 14px; } .pipe-head { width: 22px; height: 22px; margin: -11px 0 0 -11px; box-shadow: 0 0 0 4px #fff; } }
+
+  /* Kartice usluga */
+  .shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.85) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+  .svc.in .shine { animation: shine 1.1s ease calc(.3s + var(--i) * .12s) 1 both; }
+  @keyframes shine { to { transform: translateX(120%); } }
+  .go { box-shadow: 0 0 0 0 rgba(14,122,216,.45); animation: ping 2.4s ease-out infinite; animation-delay: calc(var(--i) * .3s); }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(14,122,216,.45); } 70%, 100% { box-shadow: 0 0 0 10px rgba(14,122,216,0); } }
+  .svc:hover .go { transform: translateX(3px); }
+  .swipe-hint :global(svg) { animation: nudge 1.2s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateX(4px); } }
+
+  /* Koraci: cev između čvorova */
+  .spipe { position: absolute; z-index: 0; border-radius: 8px; background: #dbe7f3; box-shadow: inset 0 0 0 2px #c3d6ea; overflow: hidden; }
+  .spipe-water { position: absolute; left: 0; top: 0; background-color: #0e7ad8; border-radius: 8px; }
+  .node { background: #fff; color: #8aa0b6; transition: background .4s, color .4s; z-index: 1; }
+  .node-ring { transition: border-color .4s; }
+  .step.on .node { background: #0e7ad8; color: #fff; }
+  .step.on .node-ring { border-color: #38bdf8; }
+  .splash { position: absolute; inset: -6px; border-radius: 50%; border: 3px solid #38bdf8; opacity: 0; }
+  .step.on .splash { animation: splash 0.7s ease-out 1; }
+  @keyframes splash { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+  /* Kontakt: pukla cev */
+  .leak-pipe { background: linear-gradient(180deg, #f4f8fc, #c9d8e8 50%, #8ea6bf); border-top: 3px solid #0b2545; border-bottom: 3px solid #0b2545;
+    background-image: linear-gradient(180deg, #f4f8fc, #c9d8e8 50%, #8ea6bf); }
+  .leak-pipe::before, .leak-pipe::after { content: ""; position: absolute; top: -6px; bottom: -6px; width: 14px; border-radius: 3px; background: #13315c; }
+  .leak-pipe::before { left: 18%; } .leak-pipe::after { right: 14%; }
+  .fall, .fall2 { stroke-dasharray: 160; stroke-dashoffset: 160; }
+  .fall2 { stroke-dasharray: 8 10; }
+  .spurt { opacity: 0; }
+  .glass-water { transition: transform 2.2s cubic-bezier(.3,.7,.3,1) .5s; }
+  .spill { opacity: 0; }
+  .flood { height: 0; color: rgba(56,189,248,.32); background: rgba(56,189,248,.32); transition: height 3s ease 2.4s; }
+  .flood .wave-top { position: absolute; left: 0; bottom: 100%; width: 200%; height: 26px; animation: wave-x 4s linear infinite; }
+  @keyframes wave-x { to { transform: translateX(-50%); } }
+  #leak-card.on .fall { animation: fall .5s ease-in forwards; }
+  #leak-card.on .fall2 { stroke-dashoffset: 0; animation: fall2 .4s linear infinite; }
+  @keyframes fall { to { stroke-dashoffset: 0; } }
+  @keyframes fall2 { to { stroke-dashoffset: -18; } }
+  #leak-card.on .spurt { animation: spurt .5s ease-in-out infinite alternate; }
+  @keyframes spurt { from { opacity: .2; } to { opacity: 1; } }
+  #leak-card.on .glass-water { transform: translateY(-100px); }
+  #leak-card.on .spill { animation: spill 1s ease-in 2.6s infinite; }
+  @keyframes spill { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(80px); } }
+  #leak-card.on .flood { height: 38%; }
+  @media (max-width: 767px) { #leak-card.on .flood { height: 30%; } }
+  @media (prefers-reduced-motion: reduce) { #leak-card .glass-water { transform: translateY(-100px); } .fall { stroke-dashoffset: 0; } }
 </style>
 
 <script>
-  // Voda puni cev dok se skroluje, na kraju puni čašu u kontaktu
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Glavna cev se puni dok se skroluje
   const zone = document.getElementById('pipe-zone')!;
   const water = zone.querySelector<HTMLElement>('.pipe-water')!;
   const head = zone.querySelector<HTMLElement>('.pipe-head')!;
   const pipe = zone.querySelector<HTMLElement>('.pipe')!;
-  const glass = document.querySelector('.glass');
+
+  // 2. Cev između koraka
+  const steps = document.querySelector<HTMLElement>('.steps')!;
+  const spipe = steps.querySelector<HTMLElement>('.spipe')!;
+  const swater = steps.querySelector<HTMLElement>('.spipe-water')!;
+  const stepEls = [...steps.querySelectorAll<HTMLElement>('.step')];
+  let geo = { vertical: true, start: 0, len: 0, nodes: [] as number[] };
+  const layoutSteps = () => {
+    const box = steps.getBoundingClientRect();
+    const c = stepEls.map((s) => { const r = s.querySelector('.node')!.getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; });
+    const vertical = Math.abs(c[0][0] - c[2][0]) < 10;
+    const T = vertical ? 12 : 14;
+    if (vertical) Object.assign(spipe.style, { left: `${c[0][0] - T / 2}px`, top: `${c[0][1]}px`, width: `${T}px`, height: `${c[2][1] - c[0][1]}px` });
+    else Object.assign(spipe.style, { left: `${c[0][0]}px`, top: `${c[0][1] - T / 2}px`, width: `${c[2][0] - c[0][0]}px`, height: `${T}px` });
+    geo = { vertical, start: vertical ? c[0][1] : c[0][0], len: vertical ? c[2][1] - c[0][1] : c[2][0] - c[0][0], nodes: c.map((p) => (vertical ? p[1] - c[0][1] : p[0] - c[0][0])) };
+    Object.assign(swater.style, vertical ? { width: '100%', height: '0' } : { height: '100%', width: '0' });
+  };
+
+  // 3. Kartice usluga: traka napretka i jedno pomeranje kao nagoveštaj
+  const row = document.getElementById('svc-row')!;
+  const bar = document.getElementById('svc-bar');
+  const updateBar = () => {
+    if (!bar) return;
+    const max = row.scrollWidth - row.clientWidth;
+    const vis = row.clientWidth / row.scrollWidth;
+    bar.style.width = `${vis * 100}%`;
+    bar.style.marginLeft = `${max > 0 ? (row.scrollLeft / max) * (1 - vis) * 100 : 0}%`;
+  };
+  row.addEventListener('scroll', updateBar, { passive: true });
+  if (!reduce && matchMedia('(max-width: 1023px)').matches) {
+    const hint = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      hint.disconnect();
+      setTimeout(() => { row.scrollBy({ left: 70, behavior: 'smooth' }); setTimeout(() => row.scrollBy({ left: -70, behavior: 'smooth' }), 650); }, 500);
+    }, { threshold: 0.6 });
+    hint.observe(row);
+  }
+
+  // 4. Kontakt: pokreni curenje kad je kartica vidljiva
+  const card = document.getElementById('leak-card')!;
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) card.classList.add('on'); }, { threshold: 0.45 }).observe(card);
+
   let raf = 0;
   const update = () => {
     raf = 0;
@@ -224,10 +369,16 @@ const faqLd = {
     water.style.height = `${p * 100}%`;
     head.style.top = `${p * 100}%`;
     head.style.opacity = p > 0.01 && p < 0.995 ? '1' : '0';
-    if (glass) glass.classList.toggle('full', p > 0.97);
+
+    const sb = steps.getBoundingClientRect();
+    const sp = reduce ? 1 : geo.vertical
+      ? Math.min(1, Math.max(0, (innerHeight * 0.6 - (sb.top + geo.start)) / geo.len))
+      : Math.min(1, Math.max(0, (innerHeight * 0.85 - sb.top) / (innerHeight * 0.4)));
+    swater.style[geo.vertical ? 'height' : 'width'] = `${sp * 100}%`;
+    stepEls.forEach((s, i) => s.classList.toggle('on', sp * geo.len >= geo.nodes[i] - 2));
   };
   const req = () => { if (!raf) raf = requestAnimationFrame(update); };
   addEventListener('scroll', req, { passive: true });
-  addEventListener('resize', req);
-  update();
+  addEventListener('resize', () => { layoutSteps(); updateBar(); req(); });
+  layoutSteps(); updateBar(); update();
 </script>

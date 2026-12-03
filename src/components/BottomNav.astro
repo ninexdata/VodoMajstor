@@ -2,16 +2,21 @@
 import Icon from './Icon.astro';
 import { TEL, VIBER } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(base, '').replace(/\/$/, '') || '/';
+const home = path === '/';
 ---
 <nav class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-[#e3edf6] pb-[env(safe-area-inset-bottom)]" aria-label="Brze akcije">
-  <div class="grid grid-cols-3 gap-2 px-3 py-2.5">
-    <a href={TEL} class="flex flex-col items-center gap-1 rounded-2xl bg-accent text-white py-2 font-bold text-[13px] active:scale-95 transition">
+  <div class="grid grid-cols-[auto_1fr_1fr_1fr] gap-2 px-3 py-2.5">
+    <a href={home ? '#' : `${base}/`} class:list={['flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2 font-bold text-[12px] active:scale-95 transition', home ? 'bg-paper text-[#5a7088]' : 'bg-foam text-water']} aria-label="Početna">
+      <Icon name="home" class="w-6 h-6" />Početna
+    </a>
+    <a href={TEL} class="flex flex-col items-center gap-1 rounded-2xl bg-accent text-white py-2 font-bold text-[12px] active:scale-95 transition">
       <Icon name="phone" class="w-6 h-6" />Pozovite
     </a>
-    <a href={VIBER} class="flex flex-col items-center gap-1 rounded-2xl bg-viber text-white py-2 font-bold text-[13px] active:scale-95 transition">
+    <a href={VIBER} class="flex flex-col items-center gap-1 rounded-2xl bg-viber text-white py-2 font-bold text-[12px] active:scale-95 transition">
       <Icon name="chat" class="w-6 h-6" />Viber
     </a>
-    <a href={`${base}/kalkulator/`} class="flex flex-col items-center gap-1 rounded-2xl bg-navy text-white py-2 font-bold text-[13px] active:scale-95 transition">
+    <a href={`${base}/kalkulator/`} class:list={['flex flex-col items-center gap-1 rounded-2xl py-2 font-bold text-[12px] active:scale-95 transition', path === '/kalkulator' ? 'bg-water text-white' : 'bg-navy text-white']}>
       <Icon name="calc" class="w-6 h-6" />Cena
     </a>
   </div>

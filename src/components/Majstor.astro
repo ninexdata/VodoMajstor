@@ -1,0 +1,100 @@
+---
+// Majstor ključem pritežu navrtku dok se skroluje. Kapanje prestaje kad je posao gotov.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class:list={['majstor relative', cls]} aria-hidden="true">
+  <svg viewBox="0 0 240 200" class="w-full h-auto overflow-visible">
+    <!-- cev sa zida -->
+    <rect x="0" y="40" width="14" height="60" rx="3" fill="#13315c" />
+    <rect x="10" y="58" width="104" height="20" rx="4" fill="#cfdcea" stroke="#0b2545" stroke-width="3" />
+    <rect x="20" y="58" width="6" height="20" fill="#a9bdd2" />
+    <path d="M114 62h10v12h-10z" fill="#9fb3c9" stroke="#0b2545" stroke-width="3" />
+    <!-- navrtka -->
+    <polygon points="88,56 100,50 112,56 112,80 100,86 88,80" fill="#c9a227" stroke="#0b2545" stroke-width="3" stroke-linejoin="round" />
+    <!-- kapljica i barica -->
+    <g class="leak">
+      <path class="mdrip" d="M100 90c0 0-5 6-5 9.5a5 5 0 0 0 10 0c0-3.5-5-9.5-5-9.5Z" fill="#38bdf8" />
+      <path class="mdrip" style="animation-delay:-.7s" d="M100 90c0 0-5 6-5 9.5a5 5 0 0 0 10 0c0-3.5-5-9.5-5-9.5Z" fill="#7dd3fc" />
+      <ellipse class="puddle" cx="100" cy="192" rx="30" ry="5" fill="#38bdf8" opacity=".45" />
+    </g>
+    <!-- gotovo -->
+    <g class="done">
+      <circle cx="100" cy="26" r="15" fill="#22c55e" />
+      <path d="m93 26 5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- majstor -->
+    <path d="M196 98c8 12 10 30 8 44" stroke="#e8630a" stroke-width="11" stroke-linecap="round" fill="none" />
+    <circle cx="204" cy="146" r="6" fill="#f2c39b" />
+    <rect x="160" y="86" width="52" height="84" rx="18" fill="#ff7a1a" />
+    <path d="M164 118h44v42a14 14 0 0 1-14 14h-16a14 14 0 0 1-14-14Z" fill="#13315c" />
+    <rect x="172" y="104" width="28" height="22" rx="5" fill="#13315c" />
+    <path d="M176 104l-6-18M196 104l6-18" stroke="#13315c" stroke-width="5" stroke-linecap="round" />
+    <rect x="170" y="166" width="14" height="28" rx="5" fill="#0b2545" />
+    <rect x="190" y="166" width="14" height="28" rx="5" fill="#0b2545" />
+    <rect x="166" y="188" width="20" height="8" rx="4" fill="#1f2937" />
+    <rect x="188" y="188" width="20" height="8" rx="4" fill="#1f2937" />
+    <!-- glava -->
+    <rect x="180" y="72" width="12" height="14" rx="4" fill="#e9b48a" />
+    <circle cx="186" cy="58" r="19" fill="#f2c39b" />
+    <path d="M167 54a19 19 0 0 1 38 0Z" fill="#0e7ad8" />
+    <path d="M150 54h40v5h-40z" fill="#0b5fae" rx="2" />
+    <circle cx="178" cy="62" r="2.3" fill="#0b2545" />
+    <circle cx="190" cy="62" r="2.3" fill="#0b2545" />
+    <path d="M176 70c3-3 7-3 10 0c3-3 7-3 10 0c-3 3-7 3-10 0c-3 3-7 3-10 0Z" fill="#5b3a29" />
+    <circle cx="203" cy="62" r="4" fill="#e9b48a" />
+
+    <!-- ključ: rotira oko navrtke -->
+    <g class="wrench" transform="rotate(20 100 68)">
+      <path d="M84 56a16 16 0 1 0 0 24l6-5v-14Z" fill="#94a3b8" stroke="#0b2545" stroke-width="3" stroke-linejoin="round" />
+      <rect x="112" y="63" width="46" height="10" rx="5" fill="#94a3b8" stroke="#0b2545" stroke-width="3" />
+    </g>
+    <!-- ruka do drške ključa -->
+    <path class="arm" d="M170 98 Q150 100 148 70" stroke="#ff7a1a" stroke-width="11" stroke-linecap="round" fill="none" />
+    <circle class="hand" cx="148" cy="70" r="7" fill="#f2c39b" stroke="#e9b48a" stroke-width="1.5" />
+  </svg>
+</div>
+
+<style>
+  .mdrip { animation: mdrip 1.4s ease-in infinite; transform-box: view-box; }
+  @keyframes mdrip { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; transform: translateY(92px); } 100% { opacity: 0; transform: translateY(96px); } }
+  .done { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .majstor.fixed .done { opacity: 1; transform: none; }
+  .leak { transition: opacity .4s; }
+  .majstor.fixed .leak { opacity: 0; }
+</style>
+
+<script>
+  // Ugao ključa prati skrol: tri poteza kroz sekciju, na kraju "gotovo"
+  document.querySelectorAll<HTMLElement>('.majstor').forEach((root) => {
+    const wrench = root.querySelector('.wrench')!;
+    const arm = root.querySelector('.arm')!;
+    const hand = root.querySelector('.hand')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const NUT = [100, 68], SHOULDER = [170, 98], R = 48;
+    const draw = (deg: number) => {
+      const r = (deg * Math.PI) / 180;
+      const hx = NUT[0] + R * Math.cos(r), hy = NUT[1] + R * Math.sin(r);
+      const cx = (SHOULDER[0] + hx) / 2 + 4, cy = Math.max(SHOULDER[1], hy) + 12;
+      wrench.setAttribute('transform', `rotate(${deg} ${NUT[0]} ${NUT[1]})`);
+      arm.setAttribute('d', `M${SHOULDER[0]} ${SHOULDER[1]} Q${cx} ${cy} ${hx.toFixed(1)} ${hy.toFixed(1)}`);
+      hand.setAttribute('cx', hx.toFixed(1)); hand.setAttribute('cy', hy.toFixed(1));
+    };
+    if (reduce) { draw(20); return; }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const box = root.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight - box.bottom) / (innerHeight * 0.6)));
+      const t = (p * 3) % 1;
+      const tri = 1 - Math.abs(2 * t - 1);
+      draw(5 + 45 * (p >= 1 ? 1 : tri));
+      root.classList.toggle('fixed', p > 0.92);
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(update); };
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    update();
+  });
+</script>
