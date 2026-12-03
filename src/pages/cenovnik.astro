@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { CATEGORIES, WHEN, ZONES, MIN_JOB, VIBER, din, span } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const price = (it: { min: number; max: number; unit?: string; deal?: boolean }) =>
+  it.deal && !it.min ? 'po dogovoru' : span(it.min, it.max);
+const catalog = {
+  '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'Cenovnik vodoinstalaterskih usluga',
+  itemListElement: CATEGORIES.flatMap((c) => c.items.filter((i) => i.min > 0).map((i) => ({
+    '@type': 'Offer', itemOffered: { '@type': 'Service', name: i.name },
+    priceSpecification: { '@type': 'PriceSpecification', minPrice: i.min, maxPrice: i.max, priceCurrency: 'RSD' },
+  }))),
+};
+---
+<Base title="Cenovnik vodoinstalaterskih usluga, Beograd" description="Okvirne cene rada vodoinstalatera u Beogradu: curenje, bojleri, slavine, WC, odgušenje, sanitarije i ventili. Rad bez materijala." jsonld={[catalog]}>
+  <section class="bg-white border-b border-[#e3edf6]">
+    <div class="wrap py-8 lg:py-12">
+      <p class="font-semibold text-water">Cenovnik</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold mt-1">Okvirne cene rada</h1>
+      <p class="mt-3 text-lg text-[#3d556e] max-w-2xl">Cene su za rad, bez materijala. Najmanja cena jedne intervencije je {din(MIN_JOB)}. Tačna cena se potvrđuje posle slike kvara ili pregleda.</p>
+      <nav class="mt-6 flex gap-2 overflow-x-auto -mx-5 px-5 pb-2 lg:flex-wrap" aria-label="Kategorije">
+        {CATEGORIES.map((c) => <a href={`#${c.id}`} class="shrink-0 rounded-full bg-paper border border-[#e3edf6] px-4 py-2 font-semibold hover:border-water">{c.name}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap py-10 lg:py-14 grid lg:grid-cols-2 gap-6">
+    {CATEGORIES.map((c) => (
+      <section id={c.id} class="scroll-mt-20 rounded-3xl bg-white border border-[#e3edf6] p-5 sm:p-6">
+        <h2 class="flex items-center gap-3 text-xl font-extrabold">
+          <span class="grid place-items-center w-11 h-11 rounded-xl bg-foam text-water"><Icon name={c.icon} class="w-6 h-6" /></span>{c.name}
+        </h2>
+        <table class="mt-4 w-full text-[15px]">
+          <tbody>
+            {c.items.map((it) => (
+              <tr class="border-t border-[#eef3f8]">
+                <td class="py-2.5 pr-3 align-top">{it.name}</td>
+                <td class="py-2.5 text-right font-semibold whitespace-nowrap align-top">{price(it)}{it.unit === 'm' && <span class="block text-xs font-normal text-[#5a7088]">po metru</span>}{it.deal && it.min > 0 && <span class="block text-xs font-normal text-[#5a7088]">konačno po dogovoru</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    ))}
+
+    <section class="rounded-3xl bg-navy text-white p-6 lg:col-span-2 grid md:grid-cols-2 gap-6">
+      <div>
+        <h2 class="text-xl font-extrabold">Doplate</h2>
+        <table class="mt-3 w-full text-[15px]"><tbody>
+          {WHEN.map((w) => <tr class="border-t border-white/10"><td class="py-2">{w.name}</td><td class="py-2 text-right font-semibold">{w.add ? `+${din(w.add)}` : 'bez doplate'}</td></tr>)}
+          {ZONES.map((z) => <tr class="border-t border-white/10"><td class="py-2">Dolazak, {z.name.toLowerCase()}</td><td class="py-2 text-right font-semibold">{z.add ? `+${din(z.add)}` : 'uračunat'}</td></tr>)}
+        </tbody></table>
+      </div>
+      <div class="flex flex-col justify-center gap-3">
+        <p class="text-[#c9d8ea]">Više poslova u jednom dolasku? Saberite ih u kalkulatoru i pošaljite izbor na Viber.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href={`${base}/kalkulator/`} class="btn btn-accent"><Icon name="calc" class="w-5 h-5" />Kalkulator</a>
+          <a href={VIBER} class="btn btn-viber"><Icon name="chat" class="w-5 h-5" />Viber</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

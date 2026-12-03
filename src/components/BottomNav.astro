@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { TEL, VIBER } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<nav class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-[#e3edf6] pb-[env(safe-area-inset-bottom)]" aria-label="Brze akcije">
+  <div class="grid grid-cols-3 gap-2 px-3 py-2.5">
+    <a href={TEL} class="flex flex-col items-center gap-1 rounded-2xl bg-accent text-white py-2 font-bold text-[13px] active:scale-95 transition">
+      <Icon name="phone" class="w-6 h-6" />Pozovite
+    </a>
+    <a href={VIBER} class="flex flex-col items-center gap-1 rounded-2xl bg-viber text-white py-2 font-bold text-[13px] active:scale-95 transition">
+      <Icon name="chat" class="w-6 h-6" />Viber
+    </a>
+    <a href={`${base}/kalkulator/`} class="flex flex-col items-center gap-1 rounded-2xl bg-navy text-white py-2 font-bold text-[13px] active:scale-95 transition">
+      <Icon name="calc" class="w-6 h-6" />Cena
+    </a>
+  </div>
+</nav>

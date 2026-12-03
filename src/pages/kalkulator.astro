@@ -1,0 +1,239 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { CATEGORIES, WHEN, ZONES, MIN_JOB, FIRM, TEL, VIBER, din, span } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const crumbs = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Početna', item: new URL(`${base}/`, Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Kalkulator cene', item: new URL(`${base}/kalkulator/`, Astro.site).href },
+  ],
+};
+---
+<Base title="Kalkulator cene vodoinstalatera" description="Okvirna cena vodoinstalaterskih radova u Beogradu za minut: izaberite posao, kada Vam treba i opštinu. Rezultat pošaljite na Viber." jsonld={[crumbs]}>
+  <section class="bg-white border-b border-[#e3edf6]">
+    <div class="wrap py-8 lg:py-12">
+      <p class="font-semibold text-water">Kalkulator</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold mt-1">Okvirna cena za minut</h1>
+      <p class="mt-3 text-lg text-[#3d556e] max-w-2xl">Cene su za rad, bez materijala. Tačna cena se potvrđuje posle slike ili pregleda. Najmanja cena jedne intervencije je {din(MIN_JOB)}.</p>
+    </div>
+  </section>
+
+  <div class="wrap py-8 lg:py-12 grid lg:grid-cols-[1fr_380px] gap-8 items-start">
+    <div class="space-y-10 min-w-0">
+      <!-- 1. POSAO -->
+      <section aria-labelledby="k1">
+        <h2 id="k1" class="flex items-center gap-3 text-2xl font-extrabold"><span class="grid place-items-center w-9 h-9 rounded-full bg-water text-white text-lg">1</span>Šta treba uraditi?</h2>
+        <div class="swipe-tabs mt-5 flex gap-2 overflow-x-auto -mx-5 px-5 pb-2 lg:mx-0 lg:px-0 lg:flex-wrap" role="tablist" aria-label="Vrsta posla">
+          {CATEGORIES.map((c, i) => (
+            <button type="button" role="tab" class="cat-tab shrink-0 inline-flex items-center gap-2 rounded-full border-2 px-4 py-2.5 font-semibold transition" aria-selected={i === 0 ? 'true' : 'false'} data-cat={c.id}>
+              <Icon name={c.icon} class="w-5 h-5" />{c.name}<span class="cat-count hidden min-w-5 h-5 px-1 rounded-full bg-accent text-white text-xs grid place-items-center"></span>
+            </button>
+          ))}
+        </div>
+        {CATEGORIES.map((c, i) => (
+          <ul class:list={['cat-panel mt-4 grid gap-2', i !== 0 && 'hidden']} data-panel={c.id} role="tabpanel">
+            {c.items.map((it) => (
+              <li class="item flex items-center gap-3 rounded-2xl bg-white border-2 border-[#e3edf6] px-4 py-3 transition" data-id={it.id}>
+                <div class="flex-1 min-w-0">
+                  <p class="font-semibold leading-snug">{it.name}</p>
+                  <p class="text-sm text-[#5a7088] mt-0.5">{it.deal && !it.min ? 'po dogovoru, posle pregleda' : `${span(it.min, it.max)}${it.unit === 'm' ? ' po metru' : ''}${it.deal ? ', konačno po dogovoru' : ''}`}</p>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" class="minus grid place-items-center w-10 h-10 rounded-full bg-paper text-xl font-bold disabled:opacity-30" aria-label={`Manje: ${it.name}`} disabled>−</button>
+                  <output class="qty w-7 text-center font-bold text-lg">0</output>
+                  <button type="button" class="plus grid place-items-center w-10 h-10 rounded-full bg-water text-white text-xl font-bold" aria-label={`Dodaj: ${it.name}`}>+</button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </section>
+
+      <!-- 2. KADA -->
+      <section aria-labelledby="k2">
+        <h2 id="k2" class="flex items-center gap-3 text-2xl font-extrabold"><span class="grid place-items-center w-9 h-9 rounded-full bg-water text-white text-lg">2</span>Kada Vam treba?</h2>
+        <div class="mt-5 grid sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Kada">
+          {WHEN.map((w, i) => (
+            <label class="opt cursor-pointer rounded-2xl bg-white border-2 border-[#e3edf6] p-4 transition">
+              <input type="radio" name="when" value={w.id} class="sr-only" checked={i === 0} />
+              <span class="block font-bold">{w.name}</span>
+              <span class="block text-sm text-[#5a7088] mt-1">{w.note}</span>
+              <span class="block text-sm font-semibold text-water mt-2">{w.add ? `+${din(w.add)}` : 'bez doplate'}</span>
+            </label>
+          ))}
+        </div>
+      </section>
+
+      <!-- 3. GDE -->
+      <section aria-labelledby="k3">
+        <h2 id="k3" class="flex items-center gap-3 text-2xl font-extrabold"><span class="grid place-items-center w-9 h-9 rounded-full bg-water text-white text-lg">3</span>U kojoj opštini?</h2>
+        <div class="mt-5 flex flex-wrap gap-2" role="radiogroup" aria-label="Opština">
+          {ZONES.flatMap((z) => z.places.map((p) => (
+            <label class="chip cursor-pointer rounded-full bg-white border-2 border-[#e3edf6] px-4 py-2 font-semibold transition">
+              <input type="radio" name="place" value={p} data-zone={z.id} class="sr-only" />{p}
+            </label>
+          )))}
+        </div>
+        <p class="mt-3 text-sm text-[#5a7088]">Zona 1 bez doplate, zona 2 +{din(1000)}, zona 3 +{din(2500)} za dolazak.</p>
+      </section>
+    </div>
+
+    <!-- REZULTAT -->
+    <aside class="lg:sticky lg:top-24" aria-labelledby="res-title">
+      <div id="result" class="rounded-[28px] bg-navy text-white p-6 shadow-[0_30px_60px_-30px_rgba(11,37,69,.8)]">
+        <p id="res-title" class="text-sky font-semibold">Okvirna cena</p>
+        <p id="res-range" class="font-display text-3xl sm:text-4xl font-extrabold mt-1" aria-live="polite">Izaberite posao</p>
+        <p id="res-note" class="text-sm text-[#c9d8ea] mt-2">Dodajte bar jednu stavku iz koraka 1.</p>
+        <ul id="res-list" class="mt-4 space-y-1.5 text-[15px] empty:hidden"></ul>
+        <dl id="res-extra" class="mt-4 pt-4 border-t border-white/15 text-sm grid grid-cols-[1fr_auto] gap-y-1.5 text-[#c9d8ea]"></dl>
+        <div class="mt-6 grid gap-2.5">
+          <button type="button" id="send-viber" class="btn btn-viber w-full text-lg disabled:opacity-40" disabled><Icon name="chat" class="w-5 h-5" />Pošaljite na Viber</button>
+          <a href={TEL} class="btn btn-accent w-full text-lg"><Icon name="phone" class="w-5 h-5" />{FIRM.phoneDisplay}</a>
+          <button type="button" id="reset" class="text-sm text-[#c9d8ea] underline underline-offset-4 py-1">Počnite ispočetka</button>
+        </div>
+      </div>
+      <p class="mt-4 text-sm text-[#5a7088] px-2">Na Viberu se otvara razgovor sa majstorom, a tekst sa izborom je već kopiran. Samo ga nalepite i dodajte sliku kvara.</p>
+    </aside>
+  </div>
+
+  <!-- traka sa cenom na telefonu -->
+  <a href="#result" id="mini" class="lg:hidden fixed left-3 right-3 bottom-[86px] z-40 hidden items-center justify-between rounded-2xl bg-navy text-white px-5 py-3 shadow-2xl">
+    <span class="text-sm text-sky font-semibold">Okvirno</span><span id="mini-range" class="font-display font-extrabold text-lg"></span>
+  </a>
+</Base>
+
+<style>
+  .cat-tab { border-color: #e3edf6; background: #fff; }
+  .cat-tab[aria-selected="true"] { background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
+  .swipe-tabs { scrollbar-width: none; }
+  .item.on { border-color: var(--color-water); background: #f3f9ff; }
+  .opt:has(input:checked), .chip:has(input:checked) { border-color: var(--color-water); background: var(--color-foam); }
+  .chip:has(input:checked) { background: var(--color-water); color: #fff; }
+  .opt:has(input:focus-visible), .chip:has(input:focus-visible) { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .bump { animation: bump .35s ease; }
+  @keyframes bump { 40% { transform: scale(1.06); } }
+</style>
+
+<script define:vars={{ CATEGORIES, WHEN, ZONES, MIN_JOB, VIBER, phone: FIRM.phoneDisplay }}>
+  const items = Object.fromEntries(CATEGORIES.flatMap((c) => c.items.map((i) => [i.id, { ...i, cat: c.id }])));
+  const qty = {};
+  const fmt = (n) => n.toLocaleString('de-DE') + ' din';
+  const $ = (s) => document.querySelector(s);
+
+  // Kartice kategorija
+  document.querySelectorAll('.cat-tab').forEach((t) => t.addEventListener('click', () => {
+    document.querySelectorAll('.cat-tab').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll('.cat-panel').forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== t.dataset.cat));
+    t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }));
+
+  // Količine
+  document.querySelectorAll('.item').forEach((li) => {
+    const id = li.dataset.id;
+    const out = li.querySelector('.qty');
+    const minus = li.querySelector('.minus');
+    const set = (n) => {
+      qty[id] = Math.max(0, Math.min(n, 30));
+      out.textContent = qty[id];
+      minus.disabled = qty[id] === 0;
+      li.classList.toggle('on', qty[id] > 0);
+      render();
+    };
+    li.querySelector('.plus').addEventListener('click', () => set((qty[id] || 0) + 1));
+    minus.addEventListener('click', () => set((qty[id] || 0) - 1));
+  });
+  document.querySelectorAll('input[name="when"], input[name="place"]').forEach((r) => r.addEventListener('change', render));
+
+  $('#reset').addEventListener('click', () => {
+    document.querySelectorAll('.item').forEach((li) => {
+      qty[li.dataset.id] = 0; li.querySelector('.qty').textContent = '0';
+      li.querySelector('.minus').disabled = true; li.classList.remove('on');
+    });
+    document.querySelector('input[name="when"]').checked = true;
+    document.querySelectorAll('input[name="place"]').forEach((r) => (r.checked = false));
+    render();
+    scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  let summary = '';
+  let hasChoice = false, resultVisible = false;
+  const mini = $('#mini');
+  const syncMini = () => {
+    const show = hasChoice && !resultVisible;
+    mini.classList.toggle('hidden', !show); mini.classList.toggle('flex', show);
+  };
+  new IntersectionObserver(([e]) => { resultVisible = e.isIntersecting; syncMini(); }).observe($('#result'));
+  function render() {
+    const chosen = Object.entries(qty).filter(([, n]) => n > 0).map(([id, n]) => ({ ...items[id], n }));
+    const when = WHEN.find((w) => w.id === document.querySelector('input[name="when"]:checked').value);
+    const placeEl = document.querySelector('input[name="place"]:checked');
+    const zone = placeEl ? ZONES.find((z) => z.id === Number(placeEl.dataset.zone)) : null;
+
+    // Broj izabranih po kategoriji
+    document.querySelectorAll('.cat-tab').forEach((t) => {
+      const c = chosen.filter((i) => i.cat === t.dataset.cat).reduce((s, i) => s + i.n, 0);
+      const b = t.querySelector('.cat-count');
+      b.textContent = c; b.classList.toggle('hidden', !c); b.classList.toggle('grid', !!c);
+    });
+
+    const priced = chosen.filter((i) => i.min > 0);
+    const deals = chosen.filter((i) => i.deal);
+    let lo = priced.reduce((s, i) => s + i.min * i.n, 0);
+    let hi = priced.reduce((s, i) => s + i.max * i.n, 0);
+    if (priced.length) { lo = Math.max(lo, MIN_JOB); hi = Math.max(hi, MIN_JOB); }
+    const extra = (when?.add || 0) + (zone?.add || 0);
+    lo += priced.length ? extra : 0; hi += priced.length ? extra : 0;
+
+    const range = $('#res-range');
+    const note = $('#res-note');
+    let rangeText = '';
+    if (!chosen.length) {
+      range.textContent = 'Izaberite posao';
+      note.textContent = 'Dodajte bar jednu stavku iz koraka 1.';
+    } else if (!priced.length) {
+      rangeText = 'Po dogovoru';
+      range.textContent = rangeText;
+      note.textContent = 'Ovi radovi se procenjuju posle pregleda. Pošaljite opis i slike na Viber.';
+    } else {
+      rangeText = lo === hi ? fmt(lo) : `${lo.toLocaleString('de-DE')} do ${fmt(hi)}`;
+      range.textContent = rangeText;
+      note.textContent = (deals.length ? 'Deo radova je po dogovoru. ' : '') + 'Rad bez materijala.' + (zone ? '' : ' Izaberite opštinu za cenu dolaska.');
+    }
+    range.classList.remove('bump'); void range.offsetWidth; range.classList.add('bump');
+
+    $('#res-list').innerHTML = chosen.map((i) => `<li class="flex gap-2"><span class="text-sky">✓</span><span>${i.name}${i.n > 1 || i.unit === 'm' ? ` × ${i.n}${i.unit === 'm' ? ' m' : ''}` : ''}</span></li>`).join('');
+    $('#res-extra').innerHTML = chosen.length
+      ? `<dt>${when.name}</dt><dd class="text-right text-white font-semibold">${when.add ? '+' + fmt(when.add) : '0 din'}</dd>
+         <dt>${zone ? placeEl.value + ', ' + zone.name : 'Opština nije izabrana'}</dt><dd class="text-right text-white font-semibold">${zone ? (zone.add ? '+' + fmt(zone.add) : 'uračunat') : ''}</dd>`
+      : '';
+
+    $('#send-viber').disabled = !chosen.length;
+    hasChoice = chosen.length > 0;
+    syncMini();
+    $('#mini-range').textContent = rangeText;
+
+    summary = chosen.length ? [
+      'Dobar dan, zanima me okvirna cena sa sajta VodoMajstor:',
+      ...chosen.map((i) => `- ${i.name}${i.n > 1 || i.unit === 'm' ? ` x ${i.n}${i.unit === 'm' ? ' m' : ''}` : ''}`),
+      `Kada: ${when.name}`,
+      `Opština: ${placeEl ? placeEl.value : 'nije izabrana'}`,
+      `Okvirno: ${rangeText}`,
+      'Šaljem i sliku kvara.',
+    ].join('\n') : '';
+  }
+
+  // Viber: kopira tekst i otvara razgovor sa majstorom
+  $('#send-viber').addEventListener('click', async () => {
+    let copied = false;
+    try { await navigator.clipboard.writeText(summary); copied = true; } catch (e) { copied = false; }
+    const toast = document.getElementById('toast');
+    toast.textContent = copied ? 'Tekst je kopiran. Nalepite ga u Viber poruku.' : 'Otvaram Viber. Ako se ne otvori, pozovite ' + phone + '.';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4500);
+    setTimeout(() => { location.href = VIBER; }, 700);
+  });
+
+  render();
+</script>

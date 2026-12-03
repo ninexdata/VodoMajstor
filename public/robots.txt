@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ninexdata.github.io/VodoMajstor/sitemap.xml

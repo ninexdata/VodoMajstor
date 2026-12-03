@@ -1,0 +1,75 @@
+---
+import { ZONES, din } from '../data/site';
+// Šematski položaj opština u odnosu na Rakovicu (nije u razmeri).
+const POS: Record<string, [number, number]> = {
+  Rakovica: [300, 240], 'Čukarica': [222, 206], 'Voždovac': [380, 222], 'Savski venac': [300, 170],
+  'Vračar': [372, 132], 'Stari grad': [300, 96], 'Novi Beograd': [196, 124], Zemun: [150, 62],
+  Zvezdara: [460, 150], Palilula: [440, 74], 'Surčin': [110, 190], Barajevo: [250, 350],
+  Grocka: [540, 240], Sopot: [360, 412], Obrenovac: [62, 250], Lazarevac: [130, 396], Mladenovac: [486, 392],
+};
+const color = ['#0e7ad8', '#38bdf8', '#93c5fd'];
+---
+<div class="grid lg:grid-cols-[1.25fr_1fr] gap-8 items-center">
+  <div class="relative rounded-[28px] bg-navy overflow-hidden">
+    <svg viewBox="0 0 600 460" class="w-full h-auto" role="group" aria-label="Šema zona dolaska po opštinama Beograda">
+      <g fill="none">
+        <circle cx="300" cy="240" r="210" stroke="#93c5fd" stroke-opacity=".28" stroke-width="2" stroke-dasharray="4 8" />
+        <circle cx="300" cy="240" r="140" stroke="#38bdf8" stroke-opacity=".4" stroke-width="2" stroke-dasharray="4 8" />
+        <circle cx="300" cy="240" r="72" stroke="#0e7ad8" stroke-opacity=".9" stroke-width="2" stroke-dasharray="4 8" />
+        <circle cx="300" cy="240" r="30" stroke="#38bdf8" stroke-width="3" class="wave" vector-effect="non-scaling-stroke" />
+        <circle cx="300" cy="240" r="30" stroke="#38bdf8" stroke-width="3" class="wave" vector-effect="non-scaling-stroke" style="animation-delay:-1.3s" />
+        <circle cx="300" cy="240" r="30" stroke="#38bdf8" stroke-width="3" class="wave" vector-effect="non-scaling-stroke" style="animation-delay:-2.6s" />
+      </g>
+      <text x="300" y="20" fill="#93c5fd" font-size="12" text-anchor="middle" opacity=".7">šema, nije u razmeri</text>
+      {ZONES.flatMap((z) => z.places.map((p) => {
+        const [x, y] = POS[p];
+        const home = p === 'Rakovica';
+        return (
+          <g class="place" tabindex="0" role="button" data-place={p} data-zone={z.id} aria-label={`${p}, ${z.name}`}>
+            <circle cx={x} cy={y} r={home ? 10 : 7} fill={home ? '#ff7a1a' : color[z.id - 1]} stroke="#0b2545" stroke-width="3" />
+            <text x={x} y={y + (home ? 28 : 24)} fill="#fff" font-size={home ? 17 : 15} font-weight={home ? 800 : 600} text-anchor="middle" style="paint-order:stroke" stroke="#0b2545" stroke-width="4">{p}</text>
+          </g>
+        );
+      }))}
+    </svg>
+  </div>
+  <div>
+    <div id="zone-info" class="rounded-3xl bg-white border border-[#e3edf6] p-6 shadow-sm min-h-[150px]" aria-live="polite">
+      <p class="text-sm font-semibold text-water">Izaberite opštinu na šemi</p>
+      <p class="mt-2 font-display text-2xl font-extrabold">Dolazimo u ceo Beograd</p>
+      <p class="mt-2 text-[#4a6178]">Cena dolaska zavisi od udaljenosti od Rakovice. U zoni 1 dolazak je uračunat u posao.</p>
+    </div>
+    <ul class="mt-4 grid gap-2 text-[15px]">
+      {ZONES.map((z) => (
+        <li class="flex items-start gap-3 rounded-2xl bg-white border border-[#e3edf6] px-4 py-3">
+          <span class="mt-1.5 w-3 h-3 rounded-full shrink-0" style={`background:${color[z.id - 1]}`}></span>
+          <span><b>{z.name}: {z.add ? `+${din(z.add)}` : 'dolazak uračunat'}</b><br /><span class="text-[#4a6178] text-sm">{z.places.join(', ')}</span></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+<style>
+  .wave { transform-box: fill-box; transform-origin: center; animation: wave 3.9s ease-out infinite; }
+  @keyframes wave { from { transform: scale(1); opacity: .9; } to { transform: scale(7.2); opacity: 0; } }
+  .place { cursor: pointer; outline: none; }
+  @media (max-width: 640px) { .place text { font-size: 21px; } .place circle { r: 9px; } }
+  .place circle { transition: r .2s ease; }
+  .place:hover circle, .place:focus-visible circle, .place.on circle { stroke: #fff; }
+</style>
+<script define:vars={{ ZONES }}>
+  const info = document.getElementById('zone-info');
+  const fmt = (n) => n.toLocaleString('de-DE') + ' din';
+  const pick = (g) => {
+    document.querySelectorAll('.place.on').forEach((p) => p.classList.remove('on'));
+    g.classList.add('on');
+    const z = ZONES.find((x) => x.id === Number(g.dataset.zone));
+    info.innerHTML = `<p class="text-sm font-semibold text-water">${z.name}</p>
+      <p class="mt-2 font-display text-2xl font-extrabold">${g.dataset.place}</p>
+      <p class="mt-2 text-[#4a6178]">${z.add ? `Na cenu posla dodaje se ${fmt(z.add)} za dolazak.` : 'Dolazak je uračunat u cenu posla.'} Termin dogovaramo telefonom ili na Viberu.</p>`;
+  };
+  document.querySelectorAll('.place').forEach((g) => {
+    g.addEventListener('click', () => pick(g));
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g); } });
+  });
+</script>

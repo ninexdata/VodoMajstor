@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { FIRM } from '../data/site';
+---
+<Base title="Privatnost" description="Kako sajt VodoMajstor postupa sa podacima: bez kolačića, bez analitike i bez formulara.">
+  <article class="wrap max-w-3xl py-10 lg:py-14 space-y-5 text-[#3d556e] leading-relaxed">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy">Privatnost</h1>
+    <p>Ovaj sajt ne koristi kolačiće, ne koristi alate za praćenje posetilaca i nema formulare. Na sajtu ne unosite i ne čuvamo nikakve lične podatke.</p>
+    <h2 class="text-xl font-bold text-navy pt-2">Kalkulator cene</h2>
+    <p>Kalkulator radi samo u Vašem pregledaču. Izbor se nigde ne šalje. Kada izaberete slanje na Viber, tekst se kopira u Vaš telefon, a poruku šaljete sami iz aplikacije Viber.</p>
+    <h2 class="text-xl font-bold text-navy pt-2">Poziv i Viber</h2>
+    <p>Kada pozovete ili pišete na Viber, majstor vidi Vaš broj telefona i ono što pošaljete. Te podatke koristi samo za dogovor oko posla. Za obradu poruka u aplikaciji Viber važe pravila te aplikacije.</p>
+    <h2 class="text-xl font-bold text-navy pt-2">Hosting</h2>
+    <p>Sajt je postavljen na servis GitHub Pages. Pružalac hostinga može tehnički da beleži IP adresu pri učitavanju stranica, u skladu sa svojim pravilima privatnosti.</p>
+    <h2 class="text-xl font-bold text-navy pt-2">Kontakt</h2>
+    <p>Za pitanja o podacima pozovite {FIRM.phoneDisplay}.</p>
+  </article>
+</Base>

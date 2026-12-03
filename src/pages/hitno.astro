@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { FIRM, TEL, VIBER } from '../data/site';
+const steps = [
+  { icon: 'valve', t: 'Zatvorite glavni ventil za vodu', d: 'Najčešće je pored vodomera: u kupatilu, u kuhinji ili u ormariću u hodniku zgrade. Ventil sa ručicom okrenite tako da ručica stoji poprečno na cev. Ventil sa točkićem okrećite u smeru kazaljke na satu, do kraja.' },
+  { icon: 'power', t: 'Pazite na struju', d: 'Ako voda curi blizu utičnica, svetla ili uređaja, isključite osigurač za taj deo stana, ako je osigurač na suvom mestu. Ne dirajte uređaje mokrim rukama i ne gazite po vodi oko uređaja pod naponom.' },
+  { icon: 'boiler', t: 'Isključite bojler', d: 'Ako je kvar na bojleru ili blizu njega, isključite ga sa struje prekidačem ili osiguračem.' },
+  { icon: 'tap', t: 'Ispustite vodu iz cevi', d: 'Otvorite slavinu u kadi ili sudoperi. Tako izlazi voda koja je ostala u cevima i curenje brže prestaje.' },
+  { icon: 'bucket', t: 'Pokupite vodu i javite komšijama', d: 'Podmetnite posudu, pokupite vodu krpama i javite komšiji ispod Vas da proveri plafon.' },
+  { icon: 'camera', t: 'Uslikajte i pošaljite na Viber', d: 'Slika ili kratak snimak mesta kvara pomaže majstoru da odmah ponese prave delove. Zatim pozovite.' },
+];
+const howto = {
+  '@context': 'https://schema.org', '@type': 'HowTo', name: 'Šta da uradite kada pukne cev u stanu',
+  step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.t, text: s.d })),
+};
+---
+<Base title="Pukla cev? Šta da uradite odmah" description="Pukla cev ili curi voda? Kratko uputstvo: kako da zatvorite glavni ventil, isključite struju i bojler i sprečite poplavu dok majstor ne stigne." jsonld={[howto]}>
+  <section class="bg-alarm text-white">
+    <div class="wrap py-10 lg:py-14 grid lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/15 font-semibold text-sm px-3.5 py-1.5"><Icon name="alert" class="w-4 h-4" />Hitno</p>
+        <h1 class="mt-4 text-4xl sm:text-5xl font-extrabold leading-[1.05]">Pukla cev? Prvo zatvorite glavni ventil.</h1>
+        <p class="mt-4 text-lg text-white/90 max-w-xl">Šest koraka koji sprečavaju veću štetu dok majstor ne stigne. Zatim pozovite ili pošaljite sliku na Viber.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={TEL} class="btn bg-white text-alarm text-lg"><Icon name="phone" class="w-5 h-5" />{FIRM.phoneDisplay}</a>
+          <a href={VIBER} class="btn btn-viber text-lg"><Icon name="chat" class="w-5 h-5" />Viber</a>
+        </div>
+      </div>
+      <!-- animacija: ventil sa ručicom i ventil sa točkićem -->
+      <div class="grid grid-cols-2 gap-4" aria-hidden="true">
+        <figure class="rounded-3xl bg-white/10 p-4 text-center">
+          <svg viewBox="0 0 160 120" class="w-full">
+            <rect x="0" y="52" width="160" height="20" rx="4" fill="#dbe7f3" />
+            <rect x="0" y="56" width="58" height="12" fill="#38bdf8" />
+            <rect x="102" y="56" width="58" height="12" class="flowline out" fill="#38bdf8" />
+            <circle cx="80" cy="62" r="24" fill="#c9a227" stroke="#0b2545" stroke-width="3" />
+            <g class="lever"><rect x="74" y="55" width="50" height="14" rx="7" fill="#e5322d" stroke="#0b2545" stroke-width="3" /><circle cx="80" cy="62" r="7" fill="#0b2545" /></g>
+          </svg>
+          <figcaption class="text-sm mt-2 font-semibold">Ručica poprečno na cev</figcaption>
+        </figure>
+        <figure class="rounded-3xl bg-white/10 p-4 text-center">
+          <svg viewBox="0 0 160 120" class="w-full">
+            <rect x="0" y="80" width="160" height="22" rx="4" fill="#dbe7f3" />
+            <rect x="58" y="62" width="44" height="40" rx="8" fill="#c9a227" stroke="#0b2545" stroke-width="3" />
+            <rect x="75" y="38" width="10" height="26" fill="#0b2545" />
+            <g class="wheel" style="transform-origin:80px 34px">
+              <circle cx="80" cy="34" r="26" fill="none" stroke="#e5322d" stroke-width="7" />
+              <path d="M80 8v52M54 34h52" stroke="#e5322d" stroke-width="5" />
+              <circle cx="80" cy="34" r="6" fill="#0b2545" />
+            </g>
+          </svg>
+          <figcaption class="text-sm mt-2 font-semibold">Točkić udesno, do kraja</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap py-10 lg:py-14 max-w-4xl">
+    <ol class="grid gap-4">
+      {steps.map((s, i) => (
+        <li class="reveal flex gap-4 rounded-3xl bg-white border border-[#e3edf6] p-5 sm:p-6">
+          <span class="relative grid place-items-center w-14 h-14 rounded-2xl bg-foam text-water shrink-0">
+            <Icon name={s.icon} class="w-7 h-7" />
+            <span class="absolute -top-2 -left-2 grid place-items-center w-7 h-7 rounded-full bg-alarm text-white text-sm font-extrabold">{i + 1}</span>
+          </span>
+          <div>
+            <h2 class="text-xl font-bold">{s.t}</h2>
+            <p class="mt-1.5 text-[#4a6178]">{s.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-8 rounded-3xl bg-navy text-white p-6 sm:p-8">
+      <h2 class="text-2xl font-extrabold">Ventil ne zatvara ili voda curi pre vodomera?</h2>
+      <p class="mt-3 text-[#c9d8ea]">Ako je kvar na zajedničkoj instalaciji zgrade, javite se upravniku zgrade. Kvar na ulici ili na vodovodnoj mreži prijavite Servisnom centru Beograda: <b class="text-white">0800 110 011</b> sa fiksnog ili <b class="text-white">11011</b> sa mobilnog telefona.</p>
+      <p class="mt-3 text-[#c9d8ea]">Za sve od ventila u stanu nadalje, pozovite majstora.</p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a href={TEL} class="btn btn-accent"><Icon name="phone" class="w-5 h-5" />{FIRM.phoneDisplay}</a>
+        <a href={VIBER} class="btn btn-viber"><Icon name="chat" class="w-5 h-5" />Pošaljite sliku</a>
+      </div>
+    </div>
+  </div>
+</Base>
+<style>
+  .lever { transform-origin: 80px 62px; animation: lever 4s ease-in-out infinite; }
+  @keyframes lever { 0%, 15% { transform: rotate(0deg); } 45%, 85% { transform: rotate(90deg); } 100% { transform: rotate(0deg); } }
+  .flowline.out { transform-origin: 102px 0; animation: shut 4s ease-in-out infinite; }
+  @keyframes shut { 0%, 15% { transform: scaleX(1); } 45%, 85% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+  .wheel { animation: wheel 4s ease-in-out infinite; }
+  @keyframes wheel { 0%, 10% { transform: rotate(0); } 70%, 100% { transform: rotate(540deg); } }
+</style>

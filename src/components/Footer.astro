@@ -1,0 +1,33 @@
+---
+import { FIRM, TEL, VIBER } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const year = new Date().getFullYear();
+---
+<footer class="bg-navy text-[#c9d8ea]">
+  <div class="wrap py-12 grid gap-8 md:grid-cols-3">
+    <div>
+      <img src={`${base}/logo-white.svg`} alt={FIRM.name} width="190" height="42" class="h-10 w-auto" loading="lazy" />
+      <p class="mt-4 text-sm leading-relaxed max-w-xs">Vodoinstalater sa {FIRM.experience} iskustva. Ceo Beograd, polazak iz Rakovice.</p>
+    </div>
+    <div class="text-sm space-y-2">
+      <p class="font-display font-bold text-white text-base">Kontakt</p>
+      <p><a href={TEL} class="hover:text-white">Telefon: {FIRM.phoneDisplay}</a></p>
+      <p><a href={VIBER} class="hover:text-white">Viber: {FIRM.phoneDisplay}</a></p>
+      <p>Beograd, Rakovica</p>
+      <p>Hitne intervencije i noću i vikendom, po dogovoru</p>
+    </div>
+    <div class="text-sm space-y-2">
+      <p class="font-display font-bold text-white text-base">Stranice</p>
+      <p><a href={`${base}/cenovnik/`} class="hover:text-white">Cenovnik</a></p>
+      <p><a href={`${base}/kalkulator/`} class="hover:text-white">Kalkulator cene</a></p>
+      <p><a href={`${base}/hitno/`} class="hover:text-white">Pukla cev, šta da radim?</a></p>
+      <p><a href={`${base}/privatnost/`} class="hover:text-white">Privatnost</a></p>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="wrap py-5 text-xs flex flex-wrap gap-x-6 gap-y-2 justify-between">
+      <p>© {year} {FIRM.name}. Cene na sajtu su okvirne.</p>
+      <p>Izrada sajta: <a href={FIRM.authorUrl} class="underline hover:text-white" rel="noopener">{FIRM.author}</a></p>
+    </div>
+  </div>
+</footer>

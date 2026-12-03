@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VodoMajstor"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
+<path d="M32 3C32 3 11 26.5 11 40.5a21 21 0 0 0 42 0C53 26.5 32 3 32 3Z" fill="url(#g)"/>
+<rect x="22" y="26" width="20" height="4.5" rx="2.25" fill="#fff"/>
+<rect x="29.75" y="28" width="4.5" height="9" fill="#fff"/>
+<rect x="16" y="36" width="32" height="8.5" rx="2" fill="#fff"/>
+<rect x="18.5" y="34.5" width="4" height="11.5" rx="1" fill="#fff"/>
+<rect x="41.5" y="34.5" width="4" height="11.5" rx="1" fill="#fff"/>
+<path d="M32 48.5c0 0-3.2 3.6-3.2 5.6a3.2 3.2 0 0 0 6.4 0c0-2-3.2-5.6-3.2-5.6Z" fill="#fff"/></svg>
