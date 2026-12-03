@@ -45,7 +45,7 @@ const faqLd = {
           <span class="w-2 h-2 rounded-full bg-water animate-pulse"></span>Vodoinstalater, ceo Beograd
         </p>
         <h1 class="mt-4 text-[2.6rem] leading-[1.02] sm:text-6xl font-extrabold">Voda tamo gde treba. <span class="text-water">Nigde drugde.</span></h1>
-        <p class="mt-5 text-lg text-[#3d556e] max-w-xl max-lg:max-w-[80%] max-lg:[text-shadow:0_1px_8px_#fff]">Od slavine koja kaplje do glavnog ventila u zgradi. Okvirna cena pre dolaska i slika kvara preko Vibera.</p>
+        <p class="mt-5 text-lg text-[#1f3650] font-medium max-w-xl max-lg:max-w-[80%] max-lg:[text-shadow:0_0_10px_#fff,0_0_2px_#fff]">Od slavine koja kaplje do glavnog ventila u zgradi. Okvirna cena pre dolaska i slika kvara preko Vibera.</p>
         <div class="mt-7 grid grid-cols-2 sm:flex sm:flex-wrap gap-3 max-w-md sm:max-w-none">
           <a href={TEL} class="btn btn-accent text-lg col-span-2"><Icon name="phone" class="w-5 h-5" />{FIRM.phoneDisplay}</a>
           <a href={VIBER} class="btn btn-viber"><Icon name="chat" class="w-5 h-5" />Viber</a>
@@ -93,7 +93,7 @@ const faqLd = {
           {CATEGORIES.map((c, i) => {
             const low = lowestPrice(c);
             return (
-              <a href={`${base}/cenovnik/#${c.id}`} class="svc reveal group relative flex flex-col rounded-3xl bg-white border border-[#dbe8f4] p-4 sm:p-5 shadow-[0_10px_26px_-18px_rgba(11,37,69,.5)] hover:-translate-y-1 hover:border-water hover:shadow-[0_22px_44px_-22px_rgba(14,122,216,.7)] active:scale-[.97] transition overflow-hidden" style={`--i:${i}`}>
+              <a href={`${base}/cenovnik/#${c.id}`} class="svc reveal group relative flex flex-col rounded-3xl bg-white border border-[#dbe8f4] p-4 sm:p-5 shadow-[0_10px_26px_-18px_rgba(11,37,69,.5)] lg:hover:-translate-y-1 hover:border-water hover:shadow-[0_22px_44px_-22px_rgba(14,122,216,.7)] active:scale-[.97] transition overflow-hidden" style={`--i:${i}`}>
                 <span class="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#38bdf8,#0e7ad8)]"></span>
                 <span class="shine"></span>
                 <span class="grid place-items-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-foam text-water group-hover:bg-water group-hover:text-white transition"><Icon name={c.icon} class="w-7 h-7 sm:w-8 sm:h-8" drip /></span>
@@ -195,7 +195,7 @@ const faqLd = {
       <div class="wrap">
         <div class="reveal max-w-2xl mb-6">
           <p class="font-semibold text-water">Gde dolazimo</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Ceo Beograd, iz Rakovice</h2>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Ceo Beograd</h2>
         </div>
         <ZoneMap />
       </div>
