@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import ZokiPumpa from '../components/ZokiPumpa.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base title="Stranica nije pronađena" description="Stranica ne postoji." noindex crumb="Stranica nije pronađena">
   <section class="wrap py-20 text-center">
-    <p class="font-display text-7xl font-extrabold text-water">404</p>
+    <div class="max-w-sm mx-auto"><ZokiPumpa /></div>
+    <p class="font-display text-6xl font-extrabold text-water mt-2">404</p>
     <h1 class="mt-3 text-3xl font-extrabold">Ova stranica je otišla niz odvod</h1>
     <p class="mt-3 text-[#4a6178]">Stranica koju tražite ne postoji ili je premeštena.</p>
     <a href={`${base}/`} class="btn btn-accent mt-8">Na početnu</a>

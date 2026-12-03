@@ -1,87 +1,70 @@
 ---
 import Icon from './Icon.astro';
 const cards = [
-  { icon: 'medal', t: 'Više od 20 godina', s: 'iskustva u struci', pos: '-left-[4%] top-[30%]', depth: 18, delay: '0s' },
-  { icon: 'pin', t: 'Ceo Beograd', s: 'polazak iz Rakovice', pos: 'right-0 top-[6%]', depth: 30, delay: '-1.4s' },
-  { icon: 'camera', t: 'Slika kvara', s: 'pošaljite na Viber', pos: 'left-[2%] bottom-[16%]', depth: 24, delay: '-2.6s' },
-  { icon: 'clock', t: 'Hitno i noću', s: 'po dogovoru', pos: 'right-[6%] bottom-[0%]', depth: 14, delay: '-3.6s' },
+  { icon: 'medal', t: 'Više od 20 godina', s: 'iskustva u struci', pos: 'left-0 top-[1%]', depth: 18, delay: '0s' },
+  { icon: 'clock', t: 'Hitno i noću', s: 'po dogovoru', pos: 'left-[28%] top-[17%]', depth: 14, delay: '-3.6s' },
+  { icon: 'pin', t: 'Ceo Beograd', s: 'polazak iz Rakovice', pos: '-right-[2%] -top-[3%]', depth: 30, delay: '-1.4s' },
+  { icon: 'camera', t: 'Slika kvara', s: 'pošaljite na Viber', pos: 'left-0 bottom-[10%]', depth: 24, delay: '-2.6s' },
 ];
-// Lukovi mlazova iz pukotine: [kontrolna tačka x, y, kraj x, y]
-const C = [292, 226];
+// Pukotina i lukovi mlazova: [kontrolna x, y, kraj x, y]
+const C = [110, 298];
 const ARCS = [
-  [250, 40, 150, 404], [282, 20, 228, 404], [318, 30, 330, 404], [350, 60, 392, 330],
-  [372, 140, 400, 240], [230, 110, 100, 404], [300, 90, 280, 404],
+  [70, 130, 8, 430], [100, 96, 50, 430], [126, 92, 132, 430], [152, 150, 176, 430], [40, 200, -6, 330], [138, 172, 206, 410],
 ];
+const jet = (i: number) => {
+  const [qx, qy, ex, ey] = ARCS[i];
+  const r = i < 4 ? 0.62 : 0.48, u = 1 - r;
+  const cx1 = C[0] + r * (qx - C[0]), cy1 = C[1] + r * (qy - C[1]);
+  const bx = u * u * C[0] + 2 * u * r * qx + r * r * ex, by = u * u * C[1] + 2 * u * r * qy + r * r * ey;
+  return `M${C[0]} ${C[1]}Q${cx1.toFixed(1)} ${cy1.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+};
 ---
-<div class="hero-art pointer-events-none absolute z-0 -right-[12%] top-24 w-[92%] opacity-50 sm:-right-[12%] sm:w-[72%] lg:pointer-events-auto lg:relative lg:right-auto lg:top-auto lg:z-auto lg:w-full lg:opacity-100 mx-auto max-w-[520px] aspect-[10/11]" aria-hidden="true">
-  <div class="absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_55%_45%,#dff1ff,#b9ddfb_55%,transparent_72%)]"></div>
+<div class="hero-art pointer-events-none absolute z-0 -right-[12%] top-24 w-[92%] opacity-50 sm:-right-[10%] sm:w-[70%] lg:pointer-events-auto lg:relative lg:right-auto lg:top-auto lg:z-auto lg:w-full lg:opacity-100 mx-auto max-w-[520px] aspect-[10/11]" aria-hidden="true">
+  <div class="absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_45%_50%,#dff1ff,#b9ddfb_55%,transparent_72%)]"></div>
   <svg viewBox="0 0 400 440" class="relative w-full h-full overflow-visible">
     <defs>
-      <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f4f8fc" /><stop offset=".5" stop-color="#c9d8e8" /><stop offset="1" stop-color="#8ea6bf" />
-      </linearGradient>
-      <linearGradient id="metalV" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#f4f8fc" /><stop offset=".5" stop-color="#c9d8e8" /><stop offset="1" stop-color="#8ea6bf" />
-      </linearGradient>
+      <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fc" /><stop offset=".5" stop-color="#c9d8e8" /><stop offset="1" stop-color="#8ea6bf" /></linearGradient>
+      <linearGradient id="metalV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f8fc" /><stop offset=".5" stop-color="#c9d8e8" /><stop offset="1" stop-color="#8ea6bf" /></linearGradient>
       <radialGradient id="mist"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".9" /><stop offset="1" stop-color="#e0f2fe" stop-opacity="0" /></radialGradient>
     </defs>
-
-    <!-- pločice -->
     <g stroke="#cfe2f3" stroke-width="1.5" fill="none" opacity=".75">
-      <path d="M30 40h340M30 110h340M30 180h340M30 250h340M30 320h340" />
-      <path d="M100 40v320M170 40v320M240 40v320M310 40v320" />
+      <path d="M20 40h360M20 110h360M20 180h360M20 250h360M20 320h360" /><path d="M90 40v330M160 40v330M230 40v330M300 40v330" />
     </g>
 
-    <!-- vertikalna cev sa zida -->
-    <rect x="98" y="0" width="28" height="214" fill="url(#metalV)" stroke="#0b2545" stroke-width="3" />
-    <rect x="92" y="60" width="40" height="12" rx="3" fill="#13315c" />
-    <path d="M98 214a42 42 0 0 0 42 42h0v-28a14 14 0 0 1-14-14Z" fill="url(#metal)" stroke="#0b2545" stroke-width="3" stroke-linejoin="round" />
-    <!-- horizontalna cev -->
-    <rect x="138" y="228" width="232" height="28" fill="url(#metal)" stroke="#0b2545" stroke-width="3" />
-    <rect x="356" y="222" width="18" height="40" rx="4" fill="#13315c" />
-    <!-- T spoj i ventil -->
-    <rect x="200" y="222" width="34" height="40" rx="5" fill="#c9a227" stroke="#0b2545" stroke-width="3" />
-    <rect x="210" y="150" width="14" height="74" fill="url(#metalV)" stroke="#0b2545" stroke-width="3" />
-    <g class="valve" style="transform-origin:217px 150px">
-      <circle cx="217" cy="150" r="22" fill="none" stroke="#e5322d" stroke-width="6" />
-      <path d="M217 128v44M195 150h44" stroke="#e5322d" stroke-width="5" />
-      <circle cx="217" cy="150" r="6" fill="#0b2545" />
-    </g>
-    <!-- obujmice -->
-    <rect x="160" y="224" width="8" height="36" rx="2" fill="#13315c" />
-    <rect x="326" y="224" width="8" height="36" rx="2" fill="#13315c" />
-
-    <!-- pukotina -->
-    <g class="crack">
-      <path d="M276 229l6 8-4 5 8 6-3 6M300 229l-4 7 6 4-5 7" fill="none" stroke="#0b2545" stroke-width="2.5" stroke-linejoin="round" />
-      <path d="M282 228h22" stroke="#0b2545" stroke-width="5" stroke-linecap="round" />
+    <!-- cevi -->
+    <rect x="30" y="0" width="28" height="286" fill="url(#metalV)" stroke="#0b2545" stroke-width="3" />
+    <rect x="24" y="70" width="40" height="12" rx="3" fill="#13315c" />
+    <path d="M30 286a42 42 0 0 0 42 42v-28a14 14 0 0 1-14-14Z" fill="url(#metal)" stroke="#0b2545" stroke-width="3" stroke-linejoin="round" />
+    <rect x="70" y="300" width="228" height="28" fill="url(#metal)" stroke="#0b2545" stroke-width="3" />
+    <rect x="290" y="294" width="18" height="40" rx="4" fill="#13315c" />
+    <rect x="193" y="212" width="14" height="86" fill="url(#metalV)" stroke="#0b2545" stroke-width="3" />
+    <rect x="183" y="294" width="34" height="40" rx="5" fill="#c9a227" stroke="#0b2545" stroke-width="3" />
+    <g class="wheel">
+      <circle cx="200" cy="206" r="22" fill="none" stroke="#e5322d" stroke-width="6" />
+      <path d="M200 184v44M178 206h44" stroke="#e5322d" stroke-width="5" />
+      <circle cx="200" cy="206" r="6" fill="#0b2545" />
     </g>
 
-    <!-- mlazovi -->
-    {ARCS.map(([qx, qy, ex, ey], i) => {
-      // samo prvi deo luka je mlaz, dalje lete kapljice
-      const r = i < 4 ? 0.62 : 0.48, u = 1 - r;
-      const cx1 = C[0] + r * (qx - C[0]), cy1 = C[1] + r * (qy - C[1]);
-      const bx = u * u * C[0] + 2 * u * r * qx + r * r * ex, by = u * u * C[1] + 2 * u * r * qy + r * r * ey;
-      const d = `M${C[0]} ${C[1]}Q${cx1.toFixed(1)} ${cy1.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
-      return (
+    <!-- pukotina i mlaz -->
+    <path d="M100 301l5 8-4 5 7 6-3 6M122 301l-4 7 6 4-5 7" fill="none" stroke="#0b2545" stroke-width="2.5" stroke-linejoin="round" />
+    <g class="spray">
+      {ARCS.map((_, i) => (
         <g>
-          <path d={d} fill="none" stroke="#38bdf8" stroke-width={i < 4 ? 12 : 8} stroke-linecap="round" opacity=".5" />
-          <path d={d} fill="none" stroke="#f0f9ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 8" class="jet" style={`animation-duration:${0.4 + (i % 3) * 0.1}s`} />
+          <path d={jet(i)} fill="none" stroke="#38bdf8" stroke-width={i < 4 ? 12 : 8} stroke-linecap="round" opacity=".5" />
+          <path d={jet(i)} fill="none" stroke="#f0f9ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 8" class="jet" style={`animation-duration:${0.4 + (i % 3) * 0.1}s`} />
         </g>
-      );
-    })}
-    <circle cx={C[0]} cy={C[1] - 6} r="40" fill="url(#mist)" class="mist" />
-
-    <!-- barica -->
-    <ellipse cx="270" cy="408" rx="150" ry="18" fill="#38bdf8" opacity=".35" />
-    <ellipse cx="230" cy="408" rx="40" ry="6" fill="none" stroke="#38bdf8" stroke-width="2.5" class="ripple" />
-    <ellipse cx="330" cy="408" rx="40" ry="6" fill="none" stroke="#38bdf8" stroke-width="2.5" class="ripple" style="animation-delay:-1.2s" />
-
-    <!-- kapljice: JS ih vodi po lukovima -->
-    <g class="drops" data-c={C.join(',')} data-arcs={JSON.stringify(ARCS)}>
-      {Array.from({ length: 34 }, (_, i) => <circle r={2.5 + (i % 3)} fill={i % 2 ? '#38bdf8' : '#0e7ad8'} cx={C[0]} cy={C[1]} />)}
+      ))}
+      <circle cx={C[0]} cy={C[1] - 6} r="40" fill="url(#mist)" class="mist" />
+      <g class="drops" data-c={C.join(',')} data-arcs={JSON.stringify(ARCS)}>
+        {Array.from({ length: 30 }, (_, i) => <circle r={2.5 + (i % 3)} fill={i % 2 ? '#38bdf8' : '#0e7ad8'} cx={C[0]} cy={C[1]} />)}
+      </g>
     </g>
+    <ellipse cx="110" cy="424" rx="120" ry="14" fill="#38bdf8" opacity=".35" />
+    <ellipse cx="80" cy="424" rx="36" ry="5" fill="none" stroke="#38bdf8" stroke-width="2.5" class="ripple" />
+    <ellipse cx="150" cy="424" rx="36" ry="5" fill="none" stroke="#38bdf8" stroke-width="2.5" class="ripple" style="animation-delay:-1.2s" />
+
+    <!-- Zoki -->
+    <g class="zk"></g>
   </svg>
   {cards.map((c) => (
     <div class:list={['absolute max-lg:hidden', c.pos]} data-depth={c.depth}>
@@ -96,60 +79,62 @@ const ARCS = [
   ))}
 </div>
 <style>
-  .jet { animation: jet .5s linear infinite; mask: none; }
+  .jet { animation: jet .5s linear infinite; }
   @keyframes jet { to { stroke-dashoffset: -14; } }
   .mist { animation: mist 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   @keyframes mist { 50% { transform: scale(1.25); opacity: .6; } }
-  .crack { animation: shake .18s linear infinite; }
-  @keyframes shake { 50% { transform: translate(.6px, -.6px); } }
-  .valve { animation: turn 6s ease-in-out infinite; }
-  @keyframes turn { 0%, 60%, 100% { transform: rotate(0); } 75% { transform: rotate(-40deg); } }
 </style>
 <script>
-  // Kapljice lete po kvadratnim lukovima iz pukotine
+  import { zoki, ease, clamp, animateWhileVisible, REST_B } from '../scripts/zoki';
   const art = document.querySelector<HTMLElement>('.hero-art');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (art) {
-    const g = art.querySelector<SVGGElement>('.drops')!;
+    const svg = art.querySelector('svg')!;
+    const spray = svg.querySelector<SVGGElement>('.spray')!;
+    const wheel = svg.querySelector<SVGGElement>('.wheel')!;
+    const z = zoki(svg.querySelector<SVGGElement>('.zk')!, 240, 70, 0.88);
+
+    // kapljice po lukovima
+    const g = svg.querySelector<SVGGElement>('.drops')!;
     const [cx, cy] = g.dataset.c!.split(',').map(Number);
     const arcs: number[][] = JSON.parse(g.dataset.arcs!);
-    const drops = [...g.querySelectorAll('circle')].map((el, i) => ({
-      el, arc: arcs[i % arcs.length], speed: 0.55 + ((i * 37) % 10) / 22, phase: ((i * 53) % 100) / 100,
-    }));
-    const place = (d: (typeof drops)[number], t: number) => {
-      const [qx, qy, ex, ey] = d.arc, u = 1 - t;
-      d.el.setAttribute('cx', (u * u * cx + 2 * u * t * qx + t * t * ex).toFixed(1));
-      d.el.setAttribute('cy', (u * u * cy + 2 * u * t * qy + t * t * ey).toFixed(1));
-      d.el.setAttribute('opacity', t > 0.92 ? String((1 - t) * 12) : '1');
-    };
-    if (reduce) drops.forEach((d) => place(d, d.phase * 0.8));
-    else {
-      let visible = true;
-      new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(art);
-      const tick = (now: number) => {
-        if (visible) for (const d of drops) place(d, (now / 1000 / d.speed + d.phase) % 1);
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }
+    const drops = [...g.querySelectorAll('circle')].map((el, i) => ({ el, arc: arcs[i % arcs.length], speed: 0.55 + ((i * 37) % 10) / 22, phase: ((i * 53) % 100) / 100 }));
 
-    // Paralaksa kartica (samo računar)
-    if (!reduce) {
+    // 6.4 s: tri poteza ventila (mlaz slabi), ruka gore, mlaz se vraća
+    const frame = (t: number) => {
+      const u = t % 6.4;
+      let wheelDeg = 270, handDeg = -50;
+      if (u < 3) {
+        const k = Math.floor(u), v = u - k, e = ease(Math.min(1, v / 0.7));
+        wheelDeg = (k + e) * 90;
+        handDeg = v < 0.7 ? -50 + 90 * e : 40 - 90 * (v - 0.7) / 0.3;
+      }
+      wheel.setAttribute('transform', `rotate(${wheelDeg.toFixed(1)} 200 206)`);
+      const hr = (handDeg * Math.PI) / 180;
+      z.a([200 + 18 * Math.cos(hr), 206 + 18 * Math.sin(hr)]);
+      const thumbs = u > 3.1 && u < 4.7;
+      z.b(thumbs ? [150, 34] : REST_B, true);
+      const flow = u < 3 ? 1 - u / 3 : u < 4.9 ? 0 : clamp((u - 4.9) / 0.9, 0, 1);
+      spray.setAttribute('opacity', flow.toFixed(2));
+      for (const d of drops) {
+        const tt = (t / d.speed + d.phase) % 1, [qx, qy, ex, ey] = d.arc, w = 1 - tt;
+        d.el.setAttribute('cx', (w * w * cx + 2 * w * tt * qx + tt * tt * ex).toFixed(1));
+        d.el.setAttribute('cy', (w * w * cy + 2 * w * tt * qy + tt * tt * ey).toFixed(1));
+        d.el.setAttribute('opacity', tt > 0.92 ? String((1 - tt) * 12) : '1');
+      }
+    };
+    animateWhileVisible(art, frame, 0.4);
+
+    // paralaksa kartica, samo računar
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const items = [...art.querySelectorAll<HTMLElement>('[data-depth]')];
       let mx = 0, my = 0, raf = 0;
       const apply = () => {
         raf = 0;
         const sy = Math.min(window.scrollY, 600) / 600;
-        for (const el of items) {
-          const d = Number(el.dataset.depth);
-          el.style.transform = `translate3d(${mx * d}px, ${my * d - sy * d * 1.6}px, 0)`;
-        }
+        for (const el of items) { const d = Number(el.dataset.depth); el.style.transform = `translate3d(${mx * d}px, ${my * d - sy * d * 1.6}px, 0)`; }
       };
       const req = () => { if (!raf) raf = requestAnimationFrame(apply); };
-      addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; req();
-      }, { passive: true });
+      addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; req(); }, { passive: true });
       addEventListener('scroll', req, { passive: true });
     }
   }

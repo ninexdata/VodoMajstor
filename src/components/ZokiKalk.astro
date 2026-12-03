@@ -1,0 +1,16 @@
+---
+// Kalkulator: Zoki kuca na kalkulatoru
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<svg viewBox="0 0 100 190" class:list={['zk-kalk overflow-visible', cls]} aria-hidden="true"><g class="zk"></g></svg>
+<script>
+  import { zoki, animateWhileVisible } from '../scripts/zoki';
+  const CALC = '<rect x="58" y="138" width="50" height="66" rx="7" fill="#13315c" stroke="#fff" stroke-width="3"/><rect x="65" y="146" width="36" height="12" rx="2" fill="#38bdf8"/><g fill="#ff7a1a"><circle cx="70" cy="170" r="4"/><circle cx="83" cy="170" r="4"/><circle cx="96" cy="170" r="4"/><circle cx="70" cy="184" r="4"/><circle cx="83" cy="184" r="4"/><circle cx="96" cy="184" r="4"/></g>';
+  const KEYS = [[70, 164], [96, 164], [83, 178]];
+  document.querySelectorAll<SVGSVGElement>('.zk-kalk').forEach((svg) => {
+    const z = zoki(svg.querySelector<SVGGElement>('.zk')!, 4, 4, 0.46, CALC);
+    z.a([74, 186], true);
+    animateWhileVisible(svg, (t) => z.b(KEYS[Math.floor(t * 2.5) % 3] as [number, number], true));
+  });
+</script>

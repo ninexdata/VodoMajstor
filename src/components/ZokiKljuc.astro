@@ -1,0 +1,59 @@
+---
+// Usluge: Zoki ključem priteže navrtku dok se skroluje. Šaka se kreće zajedno sa ključem.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class:list={['zk-kljuc', cls]} aria-hidden="true">
+  <svg viewBox="0 20 300 200" class="w-full h-auto overflow-visible">
+    <rect x="0" y="66" width="10" height="44" fill="#13315c" />
+    <rect x="8" y="80" width="96" height="16" fill="#cfdcea" stroke="#0b2545" stroke-width="2" />
+    <polygon points="100,76 110,71 120,76 120,100 110,105 100,100" fill="#c9a227" stroke="#0b2545" stroke-width="2" />
+    <path class="drip" d="M110 108c0 0-4 5-4 7a4 4 0 0 0 8 0c0-2-4-7-4-7Z" fill="#38bdf8" />
+    <ellipse class="puddle" cx="110" cy="212" rx="26" ry="4" fill="#38bdf8" opacity=".4" />
+    <g class="done" opacity="0"><circle cx="110" cy="48" r="13" fill="#22c55e" /><path d="m104 48 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" /></g>
+    <g class="wrench">
+      <path d="M98 76a13 13 0 1 0 0 24l5-4v-16Z" fill="#94a3b8" stroke="#0b2545" stroke-width="2" />
+      <rect x="118" y="83" width="44" height="10" rx="5" fill="#94a3b8" stroke="#0b2545" stroke-width="2" />
+    </g>
+    <g class="zk"></g>
+  </svg>
+</div>
+<script>
+  import { zoki, reduceMotion } from '../scripts/zoki';
+  document.querySelectorAll<HTMLElement>('.zk-kljuc').forEach((root) => {
+    const svg = root.querySelector('svg')!;
+    const wrench = svg.querySelector('.wrench')!, drip = svg.querySelector<SVGElement>('.drip')!, done = svg.querySelector('.done')!, puddle = svg.querySelector('.puddle')!;
+    const z = zoki(svg.querySelector<SVGGElement>('.zk')!, 156, 28, 0.46);
+    let p = 0;
+    const pose = () => {
+      const t = (p * 3) % 1, tri = 1 - Math.abs(2 * t - 1);
+      const ang = 8 + 30 * (p >= 1 ? 1 : tri);
+      wrench.setAttribute('transform', `rotate(${ang.toFixed(1)} 110 88)`);
+      const r = (ang * Math.PI) / 180;
+      z.a([114 + 42 * Math.cos(r), 88 + 42 * Math.sin(r)]);
+      const fixed = p > 0.92;
+      done.setAttribute('opacity', fixed ? '1' : '0');
+      puddle.setAttribute('opacity', fixed ? '0' : '.4');
+    };
+    if (reduceMotion()) { p = 1; pose(); drip.setAttribute('opacity', '0'); return; }
+    // kapanje ide stalno dok nije gotovo
+    const tick = (ms: number) => {
+      const v = (ms / 1200) % 1;
+      drip.setAttribute('transform', `translate(0 ${(v * 90).toFixed(1)})`);
+      drip.setAttribute('opacity', p > 0.92 ? '0' : (1 - v).toFixed(2));
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const box = root.getBoundingClientRect();
+      p = Math.min(1, Math.max(0, (innerHeight - box.bottom) / (innerHeight * 0.6)));
+      pose();
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(update); };
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    update();
+  });
+</script>

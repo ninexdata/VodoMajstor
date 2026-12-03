@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import ZokiVentil from '../components/ZokiVentil.astro';
 import { FIRM, TEL, VIBER } from '../data/site';
 const steps = [
   { icon: 'valve', t: 'Zatvorite glavni ventil za vodu', d: 'Najčešće je pored vodomera: u kupatilu, u kuhinji ili u ormariću u hodniku zgrade. Ventil sa ručicom okrenite tako da ručica stoji poprečno na cev. Ventil sa točkićem okrećite u smeru kazaljke na satu, do kraja.' },
@@ -27,32 +28,11 @@ const howto = {
           <a href={VIBER} class="btn btn-viber text-lg"><Icon name="chat" class="w-5 h-5" />Viber</a>
         </div>
       </div>
-      <!-- animacija: ventil sa ručicom i ventil sa točkićem -->
-      <div class="grid grid-cols-2 gap-4" aria-hidden="true">
-        <figure class="rounded-3xl bg-white/10 p-4 text-center">
-          <svg viewBox="0 0 160 120" class="w-full">
-            <rect x="0" y="52" width="160" height="20" rx="4" fill="#dbe7f3" />
-            <rect x="0" y="56" width="58" height="12" fill="#38bdf8" />
-            <rect x="102" y="56" width="58" height="12" class="flowline out" fill="#38bdf8" />
-            <circle cx="80" cy="62" r="24" fill="#c9a227" stroke="#0b2545" stroke-width="3" />
-            <g class="lever"><rect x="74" y="55" width="50" height="14" rx="7" fill="#e5322d" stroke="#0b2545" stroke-width="3" /><circle cx="80" cy="62" r="7" fill="#0b2545" /></g>
-          </svg>
-          <figcaption class="text-sm mt-2 font-semibold">Ručica poprečno na cev</figcaption>
-        </figure>
-        <figure class="rounded-3xl bg-white/10 p-4 text-center">
-          <svg viewBox="0 0 160 120" class="w-full">
-            <rect x="0" y="80" width="160" height="22" rx="4" fill="#dbe7f3" />
-            <rect x="58" y="62" width="44" height="40" rx="8" fill="#c9a227" stroke="#0b2545" stroke-width="3" />
-            <rect x="75" y="38" width="10" height="26" fill="#0b2545" />
-            <g class="wheel" style="transform-origin:80px 34px">
-              <circle cx="80" cy="34" r="26" fill="none" stroke="#e5322d" stroke-width="7" />
-              <path d="M80 8v52M54 34h52" stroke="#e5322d" stroke-width="5" />
-              <circle cx="80" cy="34" r="6" fill="#0b2545" />
-            </g>
-          </svg>
-          <figcaption class="text-sm mt-2 font-semibold">Točkić udesno, do kraja</figcaption>
-        </figure>
-      </div>
+      <!-- Zoki pokazuje kako se zatvara ventil -->
+      <figure class="rounded-3xl bg-white/10 p-4 pb-3">
+        <ZokiVentil />
+        <figcaption class="text-sm mt-1 font-semibold text-center">Ručicu okrenite poprečno na cev. Točkić okrećite udesno, do kraja.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -83,11 +63,4 @@ const howto = {
     </div>
   </div>
 </Base>
-<style>
-  .lever { transform-origin: 80px 62px; animation: lever 4s ease-in-out infinite; }
-  @keyframes lever { 0%, 15% { transform: rotate(0deg); } 45%, 85% { transform: rotate(90deg); } 100% { transform: rotate(0deg); } }
-  .flowline.out { transform-origin: 102px 0; animation: shut 4s ease-in-out infinite; }
-  @keyframes shut { 0%, 15% { transform: scaleX(1); } 45%, 85% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
-  .wheel { animation: wheel 4s ease-in-out infinite; }
-  @keyframes wheel { 0%, 10% { transform: rotate(0); } 70%, 100% { transform: rotate(540deg); } }
-</style>
+

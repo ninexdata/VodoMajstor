@@ -1,0 +1,29 @@
+---
+// 404: Zoki pumpom odgušuje odvod
+---
+<svg viewBox="0 20 300 200" class="zk-pumpa w-full h-auto overflow-visible" aria-hidden="true">
+  <rect x="0" y="204" width="300" height="16" fill="#dbe7f3" />
+  <ellipse cx="164" cy="206" rx="24" ry="5" fill="#5a7088" />
+  <g fill="#bfe3ff"><circle class="b1" cx="136" cy="196" r="4" /><circle class="b2" cx="192" cy="192" r="3" /></g>
+  <g class="zk"></g>
+</svg>
+<script>
+  import { zoki, animateWhileVisible } from '../scripts/zoki';
+  const NS = 'http://www.w3.org/2000/svg';
+  document.querySelectorAll<SVGSVGElement>('.zk-pumpa').forEach((svg) => {
+    const z = zoki(svg.querySelector<SVGGElement>('.zk')!, 118, 28, 0.46);
+    const stick = document.createElementNS(NS, 'rect');
+    stick.setAttribute('x', '96'); stick.setAttribute('width', '8'); stick.setAttribute('height', '170'); stick.setAttribute('rx', '4'); stick.setAttribute('fill', '#8b5a2b');
+    const cup = document.createElementNS(NS, 'path'); cup.setAttribute('fill', '#e5322d');
+    z.prop.append(stick, cup);
+    const b1 = svg.querySelector('.b1')!, b2 = svg.querySelector('.b2')!;
+    animateWhileVisible(svg, (t) => {
+      const cy = 394 + 10 * ((Math.sin(t * 5) + 1) / 2), top = cy - 170;
+      stick.setAttribute('y', top.toFixed(1));
+      cup.setAttribute('d', `M74 ${cy}Q74 ${cy - 26} 100 ${cy - 28}Q126 ${cy - 26} 126 ${cy}Z`);
+      z.a([96, top + 18], true); z.b([104, top + 44], true);
+      b1.setAttribute('cy', String(196 - ((t * 20) % 30)));
+      b2.setAttribute('cy', String(192 - ((t * 16 + 12) % 30)));
+    });
+  });
+</script>

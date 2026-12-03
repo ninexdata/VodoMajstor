@@ -3,7 +3,10 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import HeroArt from '../components/HeroArt.astro';
 import ZoneMap from '../components/ZoneMap.astro';
-import Majstor from '../components/Majstor.astro';
+import ZokiKljuc from '../components/ZokiKljuc.astro';
+import ZokiKorak from '../components/ZokiKorak.astro';
+import ZokiKalk from '../components/ZokiKalk.astro';
+import ZokiKofa from '../components/ZokiKofa.astro';
 import { FIRM, TEL, VIBER, CATEGORIES, FAQ, lowestPrice, din } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -87,7 +90,7 @@ const faqLd = {
             <h2 class="text-[1.9rem] leading-tight sm:text-4xl font-extrabold mt-1">Sve što ide<br class="sm:hidden" /> kroz cev</h2>
             <p class="text-[#4a6178] mt-2 max-w-md text-[15px] sm:text-base">Dodirnite uslugu za cene. Stanovi, kuće i zgrade.</p>
           </div>
-          <Majstor class="w-[138px] sm:w-[200px] lg:w-[250px] shrink-0 -mb-2" />
+          <ZokiKljuc class="w-[150px] sm:w-[210px] lg:w-[260px] shrink-0 -mb-2" />
         </div>
         <div class="swipe mt-6 -mx-5 px-5 scroll-px-5 lg:mx-0 lg:px-0" id="svc-row">
           {CATEGORIES.map((c, i) => {
@@ -124,17 +127,18 @@ const faqLd = {
         <div class="steps relative mt-10">
           <div class="spipe" aria-hidden="true"><div class="spipe-water flow"></div></div>
           <ol class="relative grid md:grid-cols-3 gap-6 md:gap-8">
-            {steps.map((s) => (
+            {steps.map((s, i) => (
               <li class="step flex md:flex-col md:items-center md:text-center gap-4">
                 <span class="node relative grid place-items-center w-16 h-16 rounded-full shrink-0">
                   <span class="absolute -inset-1.5 rounded-full border-[5px] border-[#c9d8e8] node-ring"></span>
                   <Icon name={s.icon} class="w-7 h-7 relative" />
                   <span class="splash"></span>
                 </span>
-                <div class="md:max-w-xs pt-1 md:pt-0">
+                <div class="md:max-w-xs pt-1 md:pt-0 flex-1 order-2 md:order-3">
                   <h3 class="text-xl font-bold">{s.t}</h3>
                   <p class="mt-1.5 text-[#4a6178]">{s.d}</p>
                 </div>
+                <ZokiKorak pose={i as 0 | 1 | 2} class="zk-step w-[58px] md:w-[86px] shrink-0 order-3 md:order-2 self-center" />
               </li>
             ))}
           </ol>
@@ -148,10 +152,11 @@ const faqLd = {
         <div class="reveal relative rounded-[32px] bg-navy text-white p-6 sm:p-10 lg:p-14 overflow-hidden">
           <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-water/30 blur-3xl"></div>
           <div class="relative grid lg:grid-cols-[1fr_1.15fr] gap-8 items-center">
-            <div>
+            <div class="relative">
+              <ZokiKalk class="absolute -top-3 right-0 w-[70px] sm:w-[84px] lg:static lg:float-right lg:w-[120px] lg:ml-4" />
               <p class="font-semibold text-sky">Kalkulator</p>
               <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Koliko košta?</h2>
-              <p class="mt-3 text-[#c9d8ea] text-lg">Dodirnite šta Vam treba. Kalkulator se otvara sa već izabranim poslom, a Vi samo dodate kada i gde.</p>
+              <p class="mt-3 text-[#c9d8ea] text-lg max-lg:pr-20">Dodirnite šta Vam treba. Kalkulator se otvara sa već izabranim poslom, a Vi samo dodate kada i gde.</p>
             </div>
             <div>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -226,19 +231,8 @@ const faqLd = {
           <div class="flood absolute inset-x-0 bottom-0" aria-hidden="true">
             <svg viewBox="0 0 1200 40" preserveAspectRatio="none" class="wave-top"><path d="M0 20 Q75 0 150 20 T300 20 T450 20 T600 20 T750 20 T900 20 T1050 20 T1200 20 V40 H0Z" fill="currentColor" /></svg>
           </div>
-          <div class="relative grid md:grid-cols-[150px_1fr] gap-2 md:gap-10 px-6 sm:px-10 lg:px-14 pb-8 sm:pb-12">
-            <svg viewBox="0 0 150 230" class="glass w-[130px] md:w-[150px] mx-auto md:mx-0" aria-hidden="true">
-              <defs><clipPath id="gl"><path d="M40 120h70l-7 100H47Z" /></clipPath></defs>
-              <!-- pukotina na cevi (cev je na y 24 do 44) -->
-              <path d="M62 24l5 6-3 4 6 5M88 24l-4 6 5 4" fill="none" stroke="#0b2545" stroke-width="2.5" />
-              <path class="spurt" d="M75 44 Q62 34 50 52 M75 44 Q90 32 102 54" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" />
-              <path class="fall" d="M75 44 V200" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" />
-              <path class="fall2" d="M75 50 V200" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" />
-              <g clip-path="url(#gl)"><rect class="glass-water" x="0" y="220" width="150" height="110" fill="#38bdf8" /></g>
-              <path d="M40 120h70l-7 100H47Z" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="4" stroke-linejoin="round" />
-              <circle class="spill" cx="38" cy="124" r="3" fill="#7dd3fc" />
-              <circle class="spill" cx="112" cy="124" r="3" fill="#7dd3fc" style="animation-delay:-.5s" />
-            </svg>
+          <div class="relative grid md:grid-cols-[170px_1fr] gap-2 md:gap-10 px-6 sm:px-10 lg:px-14 pb-8 sm:pb-12">
+            <div class="mx-auto md:mx-0"><ZokiKofa /></div>
             <div class="relative z-10 md:pt-16 text-center md:text-left">
               <h2 class="text-3xl sm:text-4xl font-extrabold">Pozovite ili pošaljite sliku</h2>
               <p class="mt-3 text-lg text-white/85">Hitne intervencije i noću i vikendom, po dogovoru.</p>
@@ -289,26 +283,26 @@ const faqLd = {
     background-image: linear-gradient(180deg, #f4f8fc, #c9d8e8 50%, #8ea6bf); }
   .leak-pipe::before, .leak-pipe::after { content: ""; position: absolute; top: -6px; bottom: -6px; width: 14px; border-radius: 3px; background: #13315c; }
   .leak-pipe::before { left: 18%; } .leak-pipe::after { right: 14%; }
-  .fall, .fall2 { stroke-dasharray: 160; stroke-dashoffset: 160; }
-  .fall2 { stroke-dasharray: 8 10; }
-  .spurt { opacity: 0; }
-  .glass-water { transition: transform 2.2s cubic-bezier(.3,.7,.3,1) .5s; }
-  .spill { opacity: 0; }
-  .flood { height: 0; color: rgba(56,189,248,.32); background: rgba(56,189,248,.32); transition: height 3s ease 2.4s; }
+  #leak-card :global(.fall), #leak-card :global(.fall2) { stroke-dasharray: 100; stroke-dashoffset: 100; }
+  #leak-card :global(.fall2) { stroke-dasharray: 8 10; }
+  #leak-card :global(.spurt) { opacity: 0; }
+  #leak-card :global(.bucket-water) { transition: transform 2.4s cubic-bezier(.3,.7,.3,1) .5s; }
+  .flood { height: 0; color: rgba(56,189,248,.32); background: rgba(56,189,248,.32); transition: height 3s ease 2.6s; }
   .flood .wave-top { position: absolute; left: 0; bottom: 100%; width: 200%; height: 26px; animation: wave-x 4s linear infinite; }
   @keyframes wave-x { to { transform: translateX(-50%); } }
-  #leak-card.on .fall { animation: fall .5s ease-in forwards; }
-  #leak-card.on .fall2 { stroke-dashoffset: 0; animation: fall2 .4s linear infinite; }
+  #leak-card.on :global(.fall) { animation: fall .5s ease-in forwards; }
+  #leak-card.on :global(.fall2) { stroke-dashoffset: 0; animation: fall2 .4s linear infinite; }
   @keyframes fall { to { stroke-dashoffset: 0; } }
   @keyframes fall2 { to { stroke-dashoffset: -18; } }
-  #leak-card.on .spurt { animation: spurt .5s ease-in-out infinite alternate; }
+  #leak-card.on :global(.spurt) { animation: spurt .5s ease-in-out infinite alternate; }
   @keyframes spurt { from { opacity: .2; } to { opacity: 1; } }
-  #leak-card.on .glass-water { transform: translateY(-100px); }
-  #leak-card.on .spill { animation: spill 1s ease-in 2.6s infinite; }
-  @keyframes spill { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(80px); } }
-  #leak-card.on .flood { height: 38%; }
-  @media (max-width: 767px) { #leak-card.on .flood { height: 30%; } }
-  @media (prefers-reduced-motion: reduce) { #leak-card .glass-water { transform: translateY(-100px); } .fall { stroke-dashoffset: 0; } }
+  #leak-card.on :global(.bucket-water) { transform: translateY(-50px); }
+  #leak-card.on .flood { height: 34%; }
+  @media (max-width: 767px) { #leak-card.on .flood { height: 26%; } }
+  @media (prefers-reduced-motion: reduce) { #leak-card :global(.bucket-water) { transform: translateY(-50px); } #leak-card :global(.fall) { stroke-dashoffset: 0; } }
+  /* mali Zoki uz korak se pojavi kad voda stigne */
+  .step :global(.zk-step) { opacity: .2; transform: translateY(6px) scale(.92); transition: opacity .5s, transform .5s cubic-bezier(.3,1.6,.5,1); }
+  .step.on :global(.zk-step) { opacity: 1; transform: none; }
 </style>
 
 <script>
